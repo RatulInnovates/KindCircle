@@ -1,0 +1,2193 @@
+openapi: 3.1.0
+info:
+  title: KindCircle API
+  version: 0.1.0
+  summary: Humanitarian social network and public-health platform
+  description: |
+    Story KC-15 (Sprint 1 draft). Owner: Ratul.
+
+    **Rules for everyone**
+    - All endpoints are under `/api/v1`, except `GET /health`.
+    - Field names are snake_case and match the tables in `db/er-diagram.md`.
+    - Times are ISO 8601 in UTC (`2026-12-01T09:00:00Z`).
+    - **Auth:** send `Authorization: Bearer <access_token>`. Access tokens last 15 minutes, refresh tokens 7 days.
+    - **Roles:** each operation lists the roles allowed in `x-roles`. `guest` means no token is needed.
+      `self` means the caller must own the resource. A user may hold several roles.
+    - **Errors** always use the `Error` schema. Codes: 400 bad input, 401 not logged in, 403 wrong role,
+      404 not found, 409 conflict (duplicate or invalid state change), 413 file too large, 415 wrong file type,
+      422 validation failed, 429 rate limited.
+    - **Pagination:** list endpoints take `page` (from 1) and `page_size` (default 20, max 50)
+      and return `{ items, page, page_size, total }`.
+    - **Locations:** `approx_lat` and `approx_lng` are always rounded to 2 decimal places (about 1 km).
+
+    **WebSocket**: see `x-websocket` at the end of this file.
+servers:
+  - url: http://localhost:8000
+    description: Local
+  - url: https://kindcircle-api.onrender.com
+    description: Render (planned, Sprint 10)
+
+tags:
+  - name: system
+  - name: auth
+  - name: users
+  - name: media
+  - name: social
+  - name: moderation
+  - name: messaging
+  - name: blood
+  - name: geo
+  - name: impact
+  - name: health
+  - name: campaigns
+  - name: admin
+
+security:
+  - bearerAuth: []
+
+paths:
+  # ---------------------------------------------------------------- system
+  /health:
+    get:
+      tags: [system]
+      summary: Liveness check, including the database
+      operationId: getHealth
+      security: []
+      x-roles: [guest]
+      responses:
+        '200':
+          description: API and DB are up
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status, db]
+                properties:
+                  status: { type: string, enum: [ok] }
+                  db: { type: string, enum: [ok, down] }
+                  version: { type: string }
+
+  # ---------------------------------------------------------------- auth
+  /api/v1/auth/register:
+    post:
+      tags: [auth]
+      summary: Create an account (FR-AUTH-1)
+      operationId: register
+      security: []
+      x-roles: [guest]
+      x-rate-limit: 10/minute per IP
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/RegisterRequest' }
+      responses:
+        '201':
+          description: Account created and logged in
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TokenPair' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationError' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+  /api/v1/auth/login:
+    post:
+      tags: [auth]
+      summary: Log in with email and password (FR-AUTH-3)
+      operationId: login
+      security: []
+      x-roles: [guest]
+      x-rate-limit: 10/minute per IP
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string, format: email }
+                password: { type: string }
+      responses:
+        '200':
+          description: Logged in
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TokenPair' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+  /api/v1/auth/refresh:
+    post:
+      tags: [auth]
+      summary: Swap a refresh token for a new token pair (the old one is revoked)
+      operationId: refreshToken
+      security: []
+      x-roles: [guest]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/RefreshRequest' }
+      responses:
+        '200':
+          description: New tokens
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TokenPair' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+  /api/v1/auth/logout:
+    post:
+      tags: [auth]
+      summary: Revoke a refresh token
+      operationId: logout
+      x-roles: [user]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/RefreshRequest' }
+      responses:
+        '204': { description: Logged out }
+  /api/v1/auth/me:
+    get:
+      tags: [auth]
+      summary: The logged-in user with roles and profile
+      operationId: getMe
+      x-roles: [user]
+      responses:
+        '200':
+          description: Current user
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Me' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  # ---------------------------------------------------------------- users
+  /api/v1/users/{user_id}:
+    get:
+      tags: [users]
+      summary: Public profile
+      operationId: getUser
+      security: []
+      x-roles: [guest]
+      parameters: [{ $ref: '#/components/parameters/UserId' }]
+      responses:
+        '200':
+          description: Public profile (phone only if show_phone is true)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PublicUser' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /api/v1/users/me/profile:
+    patch:
+      tags: [users]
+      summary: Edit my profile (FR-AUTH-4)
+      operationId: updateMyProfile
+      x-roles: [user]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ProfileUpdate' }
+      responses:
+        '200':
+          description: Updated
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Me' }
+        '422': { $ref: '#/components/responses/ValidationError' }
+  /api/v1/users/me/roles/{role}:
+    put:
+      tags: [users]
+      summary: Add the requester or donor role to myself (FR-AUTH-5)
+      description: Adding `donor` needs `profile.blood_group` to be set first, otherwise 422.
+      operationId: addMyRole
+      x-roles: [user]
+      parameters: [{ $ref: '#/components/parameters/SelfRole' }]
+      responses:
+        '200':
+          description: Role added (also returned if it was already there)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Me' }
+        '422': { $ref: '#/components/responses/ValidationError' }
+    delete:
+      tags: [users]
+      summary: Remove the requester or donor role from myself
+      operationId: removeMyRole
+      x-roles: [user]
+      parameters: [{ $ref: '#/components/parameters/SelfRole' }]
+      responses:
+        '200':
+          description: Role removed
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Me' }
+  /api/v1/users/{user_id}/impact:
+    get:
+      tags: [impact]
+      summary: Impact score and ledger history (FR-IMP-5)
+      operationId: getUserImpact
+      security: []
+      x-roles: [guest]
+      parameters:
+        - { $ref: '#/components/parameters/UserId' }
+        - { $ref: '#/components/parameters/Page' }
+        - { $ref: '#/components/parameters/PageSize' }
+      responses:
+        '200':
+          description: Score and ledger entries, newest first
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [impact_score, ledger]
+                properties:
+                  impact_score: { type: integer }
+                  ledger: { $ref: '#/components/schemas/LedgerPage' }
+
+  # ---------------------------------------------------------------- media
+  /api/v1/media:
+    post:
+      tags: [media]
+      summary: Upload a file (FR-SOC-8)
+      description: |
+        Images: JPEG, PNG or WebP up to 5 MB. Video: MP4 up to 25 MB. Documents (evidence only): PDF up to 5 MB.
+        The server checks the file's real content type, not just its extension.
+      operationId: uploadMedia
+      x-roles: [user]
+      x-rate-limit: 20/minute per user
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file]
+              properties:
+                file: { type: string, format: binary }
+      responses:
+        '201':
+          description: Stored
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Media' }
+        '413': { $ref: '#/components/responses/TooLarge' }
+        '415': { $ref: '#/components/responses/UnsupportedType' }
+
+  # ---------------------------------------------------------------- social
+  /api/v1/posts:
+    get:
+      tags: [social]
+      summary: Feed, newest first (FR-SOC-2)
+      operationId: listPosts
+      security: []
+      x-roles: [guest]
+      parameters:
+        - { $ref: '#/components/parameters/Page' }
+        - { $ref: '#/components/parameters/PageSize' }
+        - name: author_id
+          in: query
+          schema: { type: integer }
+          description: Only posts by this user (for the profile page)
+      responses:
+        '200':
+          description: A page of posts
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PostPage' }
+    post:
+      tags: [social]
+      summary: Create a post (FR-SOC-1)
+      operationId: createPost
+      x-roles: [user]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PostCreate' }
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Post' }
+        '422': { $ref: '#/components/responses/ValidationError' }
+  /api/v1/posts/{post_id}:
+    parameters: [{ $ref: '#/components/parameters/PostId' }]
+    get:
+      tags: [social]
+      summary: One post
+      operationId: getPost
+      security: []
+      x-roles: [guest]
+      responses:
+        '200':
+          description: The post
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Post' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    patch:
+      tags: [social]
+      summary: Edit my post (FR-SOC-5)
+      operationId: updatePost
+      x-roles: [self]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                body: { type: string, minLength: 1, maxLength: 5000 }
+      responses:
+        '200':
+          description: Updated
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Post' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+    delete:
+      tags: [social]
+      summary: Delete my post (soft delete)
+      operationId: deletePost
+      x-roles: [self, admin]
+      responses:
+        '204': { description: Deleted }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /api/v1/posts/{post_id}/vote:
+    parameters: [{ $ref: '#/components/parameters/PostId' }]
+    put:
+      tags: [social]
+      summary: Set my vote (FR-SOC-3)
+      operationId: votePost
+      x-roles: [user]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [value]
+              properties:
+                value: { type: integer, enum: [1, -1] }
+      responses:
+        '200':
+          description: New score
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/VoteResult' }
+    delete:
+      tags: [social]
+      summary: Remove my vote
+      operationId: unvotePost
+      x-roles: [user]
+      responses:
+        '200':
+          description: New score
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/VoteResult' }
+  /api/v1/posts/{post_id}/comments:
+    parameters: [{ $ref: '#/components/parameters/PostId' }]
+    get:
+      tags: [social]
+      summary: Comments on a post, oldest first, with replies nested
+      operationId: listComments
+      security: []
+      x-roles: [guest]
+      parameters:
+        - { $ref: '#/components/parameters/Page' }
+        - { $ref: '#/components/parameters/PageSize' }
+      responses:
+        '200':
+          description: A page of top-level comments
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CommentPage' }
+    post:
+      tags: [social]
+      summary: Comment or reply (FR-SOC-4)
+      operationId: createComment
+      x-roles: [user]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [body]
+              properties:
+                body: { type: string, minLength: 1, maxLength: 2000 }
+                parent_id:
+                  type: [integer, 'null']
+                  description: A top-level comment id. Replies to replies are rejected with 422.
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Comment' }
+  /api/v1/comments/{comment_id}:
+    parameters:
+      - name: comment_id
+        in: path
+        required: true
+        schema: { type: integer }
+    patch:
+      tags: [social]
+      summary: Edit my comment
+      operationId: updateComment
+      x-roles: [self]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [body]
+              properties:
+                body: { type: string, minLength: 1, maxLength: 2000 }
+      responses:
+        '200':
+          description: Updated
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Comment' }
+    delete:
+      tags: [social]
+      summary: Delete my comment (soft delete)
+      operationId: deleteComment
+      x-roles: [self, admin]
+      responses:
+        '204': { description: Deleted }
+  /api/v1/reports:
+    post:
+      tags: [social]
+      summary: Report a post, comment or user (FR-SOC-6)
+      operationId: createReport
+      x-roles: [user]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ReportCreate' }
+      responses:
+        '201':
+          description: Report filed
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Report' }
+        '409':
+          description: Already reported by this user
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+
+  # ---------------------------------------------------------------- moderation
+  /api/v1/moderation/reports:
+    get:
+      tags: [moderation]
+      summary: Report queue, oldest first (FR-SOC-7)
+      operationId: listReports
+      x-roles: [moderator, admin]
+      parameters:
+        - name: status
+          in: query
+          schema: { $ref: '#/components/schemas/ReportStatus' }
+        - { $ref: '#/components/parameters/Page' }
+        - { $ref: '#/components/parameters/PageSize' }
+      responses:
+        '200':
+          description: Reports with a preview of the reported content
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ReportPage' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /api/v1/moderation/reports/{report_id}:
+    patch:
+      tags: [moderation]
+      summary: Act on a report
+      description: "`remove` hides the content and closes every open report on it as `actioned`. `dismiss` closes this report."
+      operationId: resolveReport
+      x-roles: [moderator, admin]
+      parameters:
+        - name: report_id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [action]
+              properties:
+                action: { type: string, enum: [remove, dismiss] }
+                note: { type: string, maxLength: 500 }
+      responses:
+        '200':
+          description: Updated report
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Report' }
+  /api/v1/moderation/community-reports/{community_report_id}:
+    patch:
+      tags: [moderation]
+      summary: Approve, reject or resolve a community report (FR-CMP-4)
+      operationId: reviewCommunityReport
+      x-roles: [moderator, admin]
+      parameters:
+        - name: community_report_id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [status]
+              properties:
+                status: { type: string, enum: [approved, rejected, resolved] }
+      responses:
+        '200':
+          description: Updated
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CommunityReport' }
+
+  # ---------------------------------------------------------------- messaging
+  /api/v1/conversations:
+    get:
+      tags: [messaging]
+      summary: My conversations, latest message first (FR-MSG-3)
+      operationId: listConversations
+      x-roles: [user]
+      parameters:
+        - { $ref: '#/components/parameters/Page' }
+        - { $ref: '#/components/parameters/PageSize' }
+      responses:
+        '200':
+          description: Conversations with unread counts
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ConversationPage' }
+    post:
+      tags: [messaging]
+      summary: Open a 1:1 conversation (returns the existing one if there is one)
+      operationId: openConversation
+      x-roles: [user]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [user_id]
+              properties:
+                user_id: { type: integer }
+      responses:
+        '200':
+          description: The conversation
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Conversation' }
+  /api/v1/conversations/{conversation_id}/messages:
+    parameters: [{ $ref: '#/components/parameters/ConversationId' }]
+    get:
+      tags: [messaging]
+      summary: Messages, newest first
+      description: Use `before_id` to load older messages (keyset paging, so new messages never shift pages).
+      operationId: listMessages
+      x-roles: [self]
+      parameters:
+        - name: before_id
+          in: query
+          schema: { type: integer }
+        - name: limit
+          in: query
+          schema: { type: integer, default: 30, maximum: 100 }
+      responses:
+        '200':
+          description: Messages
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/Message' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+    post:
+      tags: [messaging]
+      summary: Send a message (also pushed over the WebSocket as message.new)
+      operationId: sendMessage
+      x-roles: [self]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [body]
+              properties:
+                body: { type: string, minLength: 1, maxLength: 2000 }
+      responses:
+        '201':
+          description: Sent
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Message' }
+  /api/v1/conversations/{conversation_id}/read:
+    post:
+      tags: [messaging]
+      summary: Mark the conversation read up to its latest message
+      operationId: markConversationRead
+      x-roles: [self]
+      parameters: [{ $ref: '#/components/parameters/ConversationId' }]
+      responses:
+        '204': { description: Marked read }
+  /api/v1/notifications:
+    get:
+      tags: [messaging]
+      summary: My notifications, newest first (FR-MSG-4)
+      operationId: listNotifications
+      x-roles: [user]
+      parameters:
+        - name: unread_only
+          in: query
+          schema: { type: boolean, default: false }
+        - { $ref: '#/components/parameters/Page' }
+        - { $ref: '#/components/parameters/PageSize' }
+      responses:
+        '200':
+          description: Notifications and the unread total
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/NotificationPage' }
+  /api/v1/notifications/{notification_id}/read:
+    post:
+      tags: [messaging]
+      summary: Mark one notification read
+      operationId: markNotificationRead
+      x-roles: [self]
+      parameters:
+        - name: notification_id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '204': { description: Marked read }
+  /api/v1/notifications/read-all:
+    post:
+      tags: [messaging]
+      summary: Mark all my notifications read
+      operationId: markAllNotificationsRead
+      x-roles: [user]
+      responses:
+        '204': { description: Marked read }
+
+  # ---------------------------------------------------------------- blood
+  /api/v1/blood-requests:
+    get:
+      tags: [blood]
+      summary: Search blood requests (FR-BLD-4)
+      description: Defaults to `status=open`. Sorted by urgency (critical first), then needed_by. contact_phone is never included here.
+      operationId: listBloodRequests
+      security: []
+      x-roles: [guest]
+      parameters:
+        - name: blood_group
+          in: query
+          schema: { $ref: '#/components/schemas/BloodGroup' }
+        - { $ref: '#/components/parameters/District' }
+        - name: urgency
+          in: query
+          schema: { $ref: '#/components/schemas/Urgency' }
+        - name: status
+          in: query
+          schema: { $ref: '#/components/schemas/BloodRequestStatus' }
+        - name: mine
+          in: query
+          description: Only my own requests (needs a token)
+          schema: { type: boolean, default: false }
+        - { $ref: '#/components/parameters/Page' }
+        - { $ref: '#/components/parameters/PageSize' }
+      responses:
+        '200':
+          description: A page of requests
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/BloodRequestPage' }
+    post:
+      tags: [blood]
+      summary: Create a blood request (FR-BLD-1, FR-BLD-2)
+      description: The server geocodes `address_text` through the cached Nominatim lookup and stores a rounded position.
+      operationId: createBloodRequest
+      x-roles: [requester, admin]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/BloodRequestCreate' }
+      responses:
+        '201':
+          description: Created with status open
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/BloodRequest' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '422': { $ref: '#/components/responses/ValidationError' }
+  /api/v1/blood-requests/{request_id}:
+    parameters: [{ $ref: '#/components/parameters/RequestId' }]
+    get:
+      tags: [blood]
+      summary: One request
+      description: contact_phone is filled only for the requester, admins and donors whose response was accepted (FR-BLD-7).
+      operationId: getBloodRequest
+      security: []
+      x-roles: [guest]
+      responses:
+        '200':
+          description: The request
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/BloodRequest' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    patch:
+      tags: [blood]
+      summary: Edit details while the request is open
+      operationId: updateBloodRequest
+      x-roles: [self, admin]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/BloodRequestUpdate' }
+      responses:
+        '200':
+          description: Updated
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/BloodRequest' }
+        '409': { $ref: '#/components/responses/Conflict' }
+  /api/v1/blood-requests/{request_id}/status:
+    post:
+      tags: [blood]
+      summary: Change status (FR-BLD-3)
+      description: |
+        Allowed moves: open → matched → in_progress → completed, and any non-final status → cancelled.
+        Anything else returns 409. Each change adds a row to the status history.
+      operationId: changeBloodRequestStatus
+      x-roles: [self, admin]
+      parameters: [{ $ref: '#/components/parameters/RequestId' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [to_status]
+              properties:
+                to_status: { $ref: '#/components/schemas/BloodRequestStatus' }
+                note: { type: string, maxLength: 255 }
+      responses:
+        '200':
+          description: Updated request
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/BloodRequest' }
+        '409': { $ref: '#/components/responses/Conflict' }
+  /api/v1/blood-requests/{request_id}/history:
+    get:
+      tags: [blood]
+      summary: Status timeline, oldest first
+      operationId: getBloodRequestHistory
+      security: []
+      x-roles: [guest]
+      parameters: [{ $ref: '#/components/parameters/RequestId' }]
+      responses:
+        '200':
+          description: History rows
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/StatusHistory' }
+  /api/v1/blood-requests/{request_id}/responses:
+    parameters: [{ $ref: '#/components/parameters/RequestId' }]
+    get:
+      tags: [blood]
+      summary: Responses to my request
+      operationId: listBloodResponses
+      x-roles: [self, admin]
+      responses:
+        '200':
+          description: Responses with donor summaries
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/BloodResponse' }
+    post:
+      tags: [blood]
+      summary: Offer to donate (FR-BLD-6)
+      description: The donor's blood group must be compatible with the request, and the request must be open or matched.
+      operationId: respondToBloodRequest
+      x-roles: [donor]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                message: { type: string, maxLength: 255 }
+      responses:
+        '201':
+          description: Response created as pending
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/BloodResponse' }
+        '409': { $ref: '#/components/responses/Conflict' }
+  /api/v1/blood-responses/{response_id}:
+    patch:
+      tags: [blood]
+      summary: Accept or decline (requester), or withdraw (donor)
+      description: Accepting the first response moves the request from open to matched.
+      operationId: updateBloodResponse
+      x-roles: [self]
+      parameters:
+        - name: response_id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [status]
+              properties:
+                status: { type: string, enum: [accepted, declined, withdrawn] }
+      responses:
+        '200':
+          description: Updated
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/BloodResponse' }
+        '409': { $ref: '#/components/responses/Conflict' }
+  /api/v1/donors:
+    get:
+      tags: [blood]
+      summary: Donor search (FR-BLD-5)
+      description: Returns only donors who are available, have consented, and last donated 90 or more days ago. No phone numbers.
+      operationId: searchDonors
+      x-roles: [requester, admin]
+      parameters:
+        - name: blood_group
+          in: query
+          required: true
+          schema: { $ref: '#/components/schemas/BloodGroup' }
+        - { $ref: '#/components/parameters/District' }
+        - name: compatible
+          in: query
+          description: Also include compatible groups (for example O- for an A+ request)
+          schema: { type: boolean, default: true }
+        - { $ref: '#/components/parameters/Page' }
+        - { $ref: '#/components/parameters/PageSize' }
+      responses:
+        '200':
+          description: A page of donors
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/DonorPage' }
+  /api/v1/map/points:
+    get:
+      tags: [blood]
+      summary: Approximate map points for open requests, consenting donors and approved community reports (FR-BLD-8)
+      operationId: getMapPoints
+      security: []
+      x-roles: [guest]
+      parameters:
+        - name: layers
+          in: query
+          description: Comma-separated list
+          schema: { type: string, default: 'requests,reports' }
+          example: requests,donors,reports
+        - name: bbox
+          in: query
+          description: min_lng,min_lat,max_lng,max_lat
+          schema: { type: string }
+          example: 90.30,23.70,90.50,23.90
+        - name: blood_group
+          in: query
+          schema: { $ref: '#/components/schemas/BloodGroup' }
+      responses:
+        '200':
+          description: Points. The donors layer is returned only to requesters and admins.
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/MapPoint' }
+
+  # ---------------------------------------------------------------- geo
+  /api/v1/geo/search:
+    get:
+      tags: [geo]
+      summary: Address lookup through the cached Nominatim proxy (FR-BLD-2)
+      description: The frontend calls this, never Nominatim directly. Debounce input by 500 ms.
+      operationId: geoSearch
+      x-roles: [user]
+      x-rate-limit: 30/minute per user
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema: { type: string, minLength: 3, maxLength: 200 }
+      responses:
+        '200':
+          description: Up to 5 matches
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  required: [display_name, approx_lat, approx_lng]
+                  properties:
+                    display_name: { type: string }
+                    approx_lat: { type: number }
+                    approx_lng: { type: number }
+                    district: { type: [string, 'null'] }
+        '429': { $ref: '#/components/responses/RateLimited' }
+
+  # ---------------------------------------------------------------- impact
+  /api/v1/activities:
+    get:
+      tags: [impact]
+      summary: My activities
+      operationId: listMyActivities
+      x-roles: [user]
+      parameters:
+        - name: status
+          in: query
+          schema: { $ref: '#/components/schemas/ActivityStatus' }
+        - { $ref: '#/components/parameters/Page' }
+        - { $ref: '#/components/parameters/PageSize' }
+      responses:
+        '200':
+          description: A page of activities
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ActivityPage' }
+    post:
+      tags: [impact]
+      summary: Submit an activity for verification (FR-IMP-1)
+      description: Upload evidence files to /media first, then send their ids here.
+      operationId: createActivity
+      x-roles: [user]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ActivityCreate' }
+      responses:
+        '201':
+          description: Submitted
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Activity' }
+        '422': { $ref: '#/components/responses/ValidationError' }
+  /api/v1/activities/{activity_id}:
+    parameters: [{ $ref: '#/components/parameters/ActivityId' }]
+    get:
+      tags: [impact]
+      summary: One activity with its evidence
+      operationId: getActivity
+      x-roles: [self, moderator, admin]
+      responses:
+        '200':
+          description: The activity
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Activity' }
+    patch:
+      tags: [impact]
+      summary: Resubmit after changes were requested
+      description: Only allowed when status is changes_requested. The status goes back to submitted.
+      operationId: resubmitActivity
+      x-roles: [self]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ActivityCreate' }
+      responses:
+        '200':
+          description: Resubmitted
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Activity' }
+        '409': { $ref: '#/components/responses/Conflict' }
+  /api/v1/verification/activities:
+    get:
+      tags: [impact]
+      summary: Verifier queue, oldest first (submitted only by default)
+      operationId: listActivitiesToVerify
+      x-roles: [moderator, admin]
+      parameters:
+        - name: type
+          in: query
+          schema: { $ref: '#/components/schemas/ActivityType' }
+        - { $ref: '#/components/parameters/Page' }
+        - { $ref: '#/components/parameters/PageSize' }
+      responses:
+        '200':
+          description: A page of activities
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ActivityPage' }
+  /api/v1/verification/activities/{activity_id}/decision:
+    post:
+      tags: [impact]
+      summary: Approve, reject or request changes (FR-IMP-2, FR-IMP-3)
+      description: |
+        Idempotent. On `approve`, the points for the activity type are added to the impact ledger once
+        (unique `activity_id`). Approving an already approved activity returns 200 with `points_awarded: 0`.
+        Verifying your own activity returns 403.
+      operationId: decideActivity
+      x-roles: [moderator, admin]
+      parameters: [{ $ref: '#/components/parameters/ActivityId' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [decision]
+              properties:
+                decision: { type: string, enum: [approve, reject, request_changes] }
+                note: { type: string, maxLength: 500 }
+      responses:
+        '200':
+          description: Decision recorded
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [activity, points_awarded]
+                properties:
+                  activity: { $ref: '#/components/schemas/Activity' }
+                  points_awarded: { type: integer }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  # ---------------------------------------------------------------- health
+  /api/v1/health-data/districts:
+    get:
+      tags: [health]
+      summary: Cases per district for the heatmap (FR-HLT-4)
+      description: Only validated batches are counted.
+      operationId: getDistrictAggregates
+      security: []
+      x-roles: [guest]
+      parameters:
+        - { $ref: '#/components/parameters/Disease' }
+        - name: from
+          in: query
+          schema: { type: string, format: date }
+        - name: to
+          in: query
+          schema: { type: string, format: date }
+      responses:
+        '200':
+          description: Totals per district plus source info
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items, sources, last_updated, disclaimer]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      type: object
+                      required: [district, cases, deaths, approx_lat, approx_lng]
+                      properties:
+                        district: { type: string }
+                        cases: { type: integer }
+                        deaths: { type: integer }
+                        approx_lat: { type: number }
+                        approx_lng: { type: number }
+                  sources: { type: array, items: { type: string } }
+                  last_updated: { type: string, format: date }
+                  disclaimer: { type: string }
+  /api/v1/health-data/trends:
+    get:
+      tags: [health]
+      summary: Weekly case counts for the trend chart (FR-HLT-4)
+      operationId: getTrends
+      security: []
+      x-roles: [guest]
+      parameters:
+        - { $ref: '#/components/parameters/Disease' }
+        - name: district
+          in: query
+          description: Leave out for the whole country
+          schema: { type: string }
+        - name: weeks
+          in: query
+          schema: { type: integer, default: 12, maximum: 52 }
+      responses:
+        '200':
+          description: One point per ISO week
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [points, last_updated, disclaimer]
+                properties:
+                  points:
+                    type: array
+                    items:
+                      type: object
+                      required: [week_start, cases, deaths]
+                      properties:
+                        week_start: { type: string, format: date }
+                        cases: { type: integer }
+                        deaths: { type: integer }
+                  last_updated: { type: string, format: date }
+                  disclaimer: { type: string }
+  /api/v1/health-data/weather:
+    get:
+      tags: [health]
+      summary: Heat index for a district from Open-Meteo, cached for 1 hour (FR-HLT-6)
+      operationId: getWeather
+      security: []
+      x-roles: [guest]
+      parameters:
+        - name: district
+          in: query
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Current conditions
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [district, temperature_c, apparent_temperature_c, fetched_at, source]
+                properties:
+                  district: { type: string }
+                  temperature_c: { type: number }
+                  apparent_temperature_c: { type: number }
+                  relative_humidity: { type: number }
+                  risk_level: { type: string, enum: [low, caution, extreme_caution, danger] }
+                  fetched_at: { type: string, format: date-time }
+                  source: { type: string, const: Open-Meteo }
+        '502':
+          description: Open-Meteo is unavailable and there is no cached value
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+  /api/v1/admin/health-imports:
+    get:
+      tags: [health]
+      summary: Import batches, newest first
+      operationId: listHealthImports
+      x-roles: [admin]
+      parameters:
+        - { $ref: '#/components/parameters/Page' }
+        - { $ref: '#/components/parameters/PageSize' }
+      responses:
+        '200':
+          description: A page of batches
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/HealthImportPage' }
+    post:
+      tags: [health]
+      summary: Upload a CSV of observations (FR-HLT-1, FR-HLT-2)
+      description: |
+        CSV columns: `disease,district,observed_on,cases,deaths,source,source_url`.
+        Rows are checked and the batch is stored as `pending` with its row errors. Nothing is public yet.
+      operationId: uploadHealthImport
+      x-roles: [admin]
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file]
+              properties:
+                file: { type: string, format: binary }
+      responses:
+        '201':
+          description: Batch created
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/HealthImport' }
+        '415': { $ref: '#/components/responses/UnsupportedType' }
+  /api/v1/admin/health-imports/{batch_id}:
+    patch:
+      tags: [health]
+      summary: Validate or reject a batch (FR-HLT-3)
+      description: Validating publishes the batch's valid rows. Rows with errors are skipped.
+      operationId: reviewHealthImport
+      x-roles: [admin]
+      parameters:
+        - name: batch_id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [status]
+              properties:
+                status: { type: string, enum: [validated, rejected] }
+      responses:
+        '200':
+          description: Updated batch
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/HealthImport' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  # ---------------------------------------------------------------- campaigns
+  /api/v1/campaigns:
+    get:
+      tags: [campaigns]
+      summary: Published campaigns (admins also see drafts and archived ones)
+      operationId: listCampaigns
+      security: []
+      x-roles: [guest]
+      parameters:
+        - name: topic
+          in: query
+          schema: { $ref: '#/components/schemas/CampaignTopic' }
+        - name: status
+          in: query
+          schema: { $ref: '#/components/schemas/CampaignStatus' }
+        - { $ref: '#/components/parameters/Page' }
+        - { $ref: '#/components/parameters/PageSize' }
+      responses:
+        '200':
+          description: A page of campaigns
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CampaignPage' }
+    post:
+      tags: [campaigns]
+      summary: Create a campaign (FR-CMP-1)
+      operationId: createCampaign
+      x-roles: [admin]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CampaignWrite' }
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Campaign' }
+        '409': { $ref: '#/components/responses/Conflict' }
+  /api/v1/campaigns/{slug}:
+    parameters:
+      - name: slug
+        in: path
+        required: true
+        schema: { type: string }
+    get:
+      tags: [campaigns]
+      summary: One campaign
+      operationId: getCampaign
+      security: []
+      x-roles: [guest]
+      responses:
+        '200':
+          description: The campaign
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Campaign' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    patch:
+      tags: [campaigns]
+      summary: Edit, publish or archive
+      operationId: updateCampaign
+      x-roles: [admin]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CampaignWrite' }
+      responses:
+        '200':
+          description: Updated
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Campaign' }
+  /api/v1/community-reports:
+    get:
+      tags: [campaigns]
+      summary: Community reports (approved and resolved for the public; moderators can filter by any status)
+      operationId: listCommunityReports
+      security: []
+      x-roles: [guest]
+      parameters:
+        - name: status
+          in: query
+          schema: { $ref: '#/components/schemas/CommunityReportStatus' }
+        - name: category
+          in: query
+          schema: { $ref: '#/components/schemas/CommunityReportCategory' }
+        - { $ref: '#/components/parameters/District' }
+        - { $ref: '#/components/parameters/Page' }
+        - { $ref: '#/components/parameters/PageSize' }
+      responses:
+        '200':
+          description: A page of reports
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CommunityReportPage' }
+    post:
+      tags: [campaigns]
+      summary: Submit a community report (FR-CMP-3)
+      operationId: createCommunityReport
+      x-roles: [user]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CommunityReportCreate' }
+      responses:
+        '201':
+          description: Created as pending
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CommunityReport' }
+
+  # ---------------------------------------------------------------- admin
+  /api/v1/admin/stats:
+    get:
+      tags: [admin]
+      summary: Dashboard counts (FR-ADM-1)
+      operationId: getAdminStats
+      x-roles: [admin]
+      responses:
+        '200':
+          description: Counts
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [users, posts, open_reports, open_blood_requests, pending_verifications, pending_health_imports, pending_community_reports]
+                properties:
+                  users: { type: integer }
+                  posts: { type: integer }
+                  open_reports: { type: integer }
+                  open_blood_requests: { type: integer }
+                  pending_verifications: { type: integer }
+                  pending_health_imports: { type: integer }
+                  pending_community_reports: { type: integer }
+  /api/v1/admin/users:
+    get:
+      tags: [admin]
+      summary: Search users (FR-ADM-2)
+      operationId: listUsers
+      x-roles: [admin]
+      parameters:
+        - name: q
+          in: query
+          description: Matches name or email
+          schema: { type: string }
+        - name: role
+          in: query
+          schema: { $ref: '#/components/schemas/RoleName' }
+        - { $ref: '#/components/parameters/Page' }
+        - { $ref: '#/components/parameters/PageSize' }
+      responses:
+        '200':
+          description: A page of users
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AdminUserPage' }
+  /api/v1/admin/users/{user_id}:
+    patch:
+      tags: [admin]
+      summary: Change roles or active status (FR-AUTH-6)
+      description: An admin can't remove their own admin role or deactivate themselves (409).
+      operationId: updateUserAsAdmin
+      x-roles: [admin]
+      parameters: [{ $ref: '#/components/parameters/UserId' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                roles:
+                  type: array
+                  items: { $ref: '#/components/schemas/RoleName' }
+                is_active: { type: boolean }
+      responses:
+        '200':
+          description: Updated
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AdminUser' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  parameters:
+    Page:
+      name: page
+      in: query
+      schema: { type: integer, minimum: 1, default: 1 }
+    PageSize:
+      name: page_size
+      in: query
+      schema: { type: integer, minimum: 1, maximum: 50, default: 20 }
+    UserId:
+      name: user_id
+      in: path
+      required: true
+      schema: { type: integer }
+    PostId:
+      name: post_id
+      in: path
+      required: true
+      schema: { type: integer }
+    ConversationId:
+      name: conversation_id
+      in: path
+      required: true
+      schema: { type: integer }
+    RequestId:
+      name: request_id
+      in: path
+      required: true
+      schema: { type: integer }
+    ActivityId:
+      name: activity_id
+      in: path
+      required: true
+      schema: { type: integer }
+    SelfRole:
+      name: role
+      in: path
+      required: true
+      schema: { type: string, enum: [requester, donor] }
+    District:
+      name: district
+      in: query
+      description: One of the 64 district names, for example Dhaka
+      schema: { type: string }
+    Disease:
+      name: disease
+      in: query
+      schema: { type: string, enum: [dengue], default: dengue }
+
+  responses:
+    Unauthorized:
+      description: Missing, expired or invalid token, or wrong credentials
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    Forbidden:
+      description: Logged in, but this role or user isn't allowed
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    NotFound:
+      description: No such resource, or it was removed
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    Conflict:
+      description: Duplicate, or a status change that isn't allowed
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    ValidationError:
+      description: The body or query failed validation. `details` lists each field.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    TooLarge:
+      description: File is over the size limit
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    UnsupportedType:
+      description: File type isn't allowed
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    RateLimited:
+      description: Too many requests. See the Retry-After header.
+      headers:
+        Retry-After:
+          schema: { type: integer }
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+
+  schemas:
+    # ---------- shared
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code:
+              type: string
+              description: Stable machine-readable code
+              examples: [email_taken, invalid_transition, already_reported, not_found]
+            message: { type: string, description: Human-readable, safe to show in the UI }
+            details:
+              type: array
+              items:
+                type: object
+                properties:
+                  field: { type: string, examples: [password] }
+                  message: { type: string }
+      examples:
+        - error:
+            code: invalid_transition
+            message: A completed request can't be cancelled.
+    PageMeta:
+      type: object
+      required: [page, page_size, total]
+      properties:
+        page: { type: integer }
+        page_size: { type: integer }
+        total: { type: integer }
+    BloodGroup:
+      type: string
+      enum: [A+, A-, B+, B-, AB+, AB-, O+, O-]
+    RoleName:
+      type: string
+      enum: [user, requester, donor, moderator, admin]
+    Urgency:
+      type: string
+      enum: [normal, urgent, critical]
+    BloodRequestStatus:
+      type: string
+      enum: [open, matched, in_progress, completed, cancelled]
+    ReportStatus:
+      type: string
+      enum: [open, actioned, dismissed]
+    ActivityType:
+      type: string
+      enum: [blood_donation, volunteering, campaign_participation, community_report]
+    ActivityStatus:
+      type: string
+      enum: [submitted, approved, rejected, changes_requested]
+    CampaignTopic:
+      type: string
+      enum: [dengue, heatstroke, hygiene, other]
+    CampaignStatus:
+      type: string
+      enum: [draft, published, archived]
+    CommunityReportCategory:
+      type: string
+      enum: [waterlogging, garbage, mosquito_breeding, heat_hazard, other]
+    CommunityReportStatus:
+      type: string
+      enum: [pending, approved, rejected, resolved]
+    UserSummary:
+      type: object
+      description: The small user object embedded in posts, comments, messages and so on
+      required: [id, full_name]
+      properties:
+        id: { type: integer }
+        full_name: { type: string }
+        avatar_url: { type: [string, 'null'] }
+
+    # ---------- auth and users
+    RegisterRequest:
+      type: object
+      required: [full_name, email, password]
+      properties:
+        full_name: { type: string, minLength: 2, maxLength: 100 }
+        email: { type: string, format: email, maxLength: 255 }
+        password:
+          type: string
+          minLength: 8
+          maxLength: 128
+          description: At least one letter and one digit
+    RefreshRequest:
+      type: object
+      required: [refresh_token]
+      properties:
+        refresh_token: { type: string }
+    TokenPair:
+      type: object
+      required: [access_token, refresh_token, token_type, expires_in]
+      properties:
+        access_token: { type: string }
+        refresh_token: { type: string }
+        token_type: { type: string, const: bearer }
+        expires_in: { type: integer, description: Seconds until the access token expires, examples: [900] }
+    Profile:
+      type: object
+      properties:
+        bio: { type: [string, 'null'], maxLength: 500 }
+        avatar_url: { type: [string, 'null'] }
+        district: { type: [string, 'null'] }
+        blood_group:
+          oneOf:
+            - { $ref: '#/components/schemas/BloodGroup' }
+            - { type: 'null' }
+        is_donor_available: { type: boolean }
+        last_donation_date: { type: [string, 'null'], format: date }
+        show_phone: { type: boolean }
+        location_consent: { type: boolean }
+        approx_lat: { type: [number, 'null'] }
+        approx_lng: { type: [number, 'null'] }
+        location_expires_at: { type: [string, 'null'], format: date-time }
+        impact_score: { type: integer, readOnly: true }
+    ProfileUpdate:
+      type: object
+      description: |
+        Send only the fields that change. `phone` and `full_name` live on users. The others are on profiles.
+        Setting location_consent to true with approx_lat and approx_lng starts a 48-hour expiry.
+      properties:
+        full_name: { type: string, minLength: 2, maxLength: 100 }
+        phone: { type: [string, 'null'], pattern: '^\+?880?1[3-9][0-9]{8}$' }
+        bio: { type: [string, 'null'], maxLength: 500 }
+        avatar_media_id: { type: [integer, 'null'] }
+        district: { type: [string, 'null'] }
+        blood_group:
+          oneOf:
+            - { $ref: '#/components/schemas/BloodGroup' }
+            - { type: 'null' }
+        is_donor_available: { type: boolean }
+        last_donation_date: { type: [string, 'null'], format: date }
+        show_phone: { type: boolean }
+        location_consent: { type: boolean }
+        approx_lat: { type: [number, 'null'] }
+        approx_lng: { type: [number, 'null'] }
+    Me:
+      type: object
+      required: [id, email, full_name, roles, profile, created_at]
+      properties:
+        id: { type: integer }
+        email: { type: string, format: email }
+        full_name: { type: string }
+        phone: { type: [string, 'null'] }
+        roles:
+          type: array
+          items: { $ref: '#/components/schemas/RoleName' }
+        profile: { $ref: '#/components/schemas/Profile' }
+        created_at: { type: string, format: date-time }
+    PublicUser:
+      type: object
+      required: [id, full_name, roles, impact_score, created_at]
+      properties:
+        id: { type: integer }
+        full_name: { type: string }
+        avatar_url: { type: [string, 'null'] }
+        bio: { type: [string, 'null'] }
+        district: { type: [string, 'null'] }
+        blood_group:
+          oneOf:
+            - { $ref: '#/components/schemas/BloodGroup' }
+            - { type: 'null' }
+        phone: { type: [string, 'null'], description: Only when show_phone is true }
+        roles:
+          type: array
+          items: { $ref: '#/components/schemas/RoleName' }
+        impact_score: { type: integer }
+        created_at: { type: string, format: date-time }
+    AdminUser:
+      allOf:
+        - { $ref: '#/components/schemas/PublicUser' }
+        - type: object
+          required: [email, is_active]
+          properties:
+            email: { type: string, format: email }
+            is_active: { type: boolean }
+            last_login_at: { type: [string, 'null'], format: date-time }
+    AdminUserPage:
+      allOf:
+        - { $ref: '#/components/schemas/PageMeta' }
+        - type: object
+          required: [items]
+          properties:
+            items: { type: array, items: { $ref: '#/components/schemas/AdminUser' } }
+
+    # ---------- media and social
+    Media:
+      type: object
+      required: [id, kind, mime_type, size_bytes, url]
+      properties:
+        id: { type: integer }
+        kind: { type: string, enum: [image, video, document] }
+        mime_type: { type: string, examples: [image/jpeg] }
+        size_bytes: { type: integer }
+        url: { type: string }
+    PostCreate:
+      type: object
+      required: [body]
+      properties:
+        body: { type: string, minLength: 1, maxLength: 5000 }
+        media_ids:
+          type: array
+          maxItems: 4
+          items: { type: integer }
+          description: Up to 4 images, or a single video
+    Post:
+      type: object
+      required: [id, author, body, media, score, comment_count, my_vote, created_at]
+      properties:
+        id: { type: integer }
+        author: { $ref: '#/components/schemas/UserSummary' }
+        body: { type: string }
+        media: { type: array, items: { $ref: '#/components/schemas/Media' } }
+        score: { type: integer }
+        comment_count: { type: integer }
+        my_vote: { type: [integer, 'null'], enum: [1, -1, null], description: null for guests or no vote }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+    PostPage:
+      allOf:
+        - { $ref: '#/components/schemas/PageMeta' }
+        - type: object
+          required: [items]
+          properties:
+            items: { type: array, items: { $ref: '#/components/schemas/Post' } }
+    VoteResult:
+      type: object
+      required: [score, my_vote]
+      properties:
+        score: { type: integer }
+        my_vote: { type: [integer, 'null'], enum: [1, -1, null] }
+    Comment:
+      type: object
+      required: [id, post_id, author, body, created_at]
+      properties:
+        id: { type: integer }
+        post_id: { type: integer }
+        parent_id: { type: [integer, 'null'] }
+        author: { $ref: '#/components/schemas/UserSummary' }
+        body: { type: string }
+        replies:
+          type: array
+          description: Filled for top-level comments only
+          items: { $ref: '#/components/schemas/Comment' }
+        created_at: { type: string, format: date-time }
+    CommentPage:
+      allOf:
+        - { $ref: '#/components/schemas/PageMeta' }
+        - type: object
+          required: [items]
+          properties:
+            items: { type: array, items: { $ref: '#/components/schemas/Comment' } }
+    ReportCreate:
+      type: object
+      required: [target_type, target_id, reason]
+      properties:
+        target_type: { type: string, enum: [post, comment, user] }
+        target_id: { type: integer }
+        reason: { type: string, enum: [spam, harassment, misinformation, violence, other] }
+        details: { type: string, maxLength: 500 }
+    Report:
+      allOf:
+        - { $ref: '#/components/schemas/ReportCreate' }
+        - type: object
+          required: [id, status, created_at]
+          properties:
+            id: { type: integer }
+            status: { $ref: '#/components/schemas/ReportStatus' }
+            reporter: { $ref: '#/components/schemas/UserSummary' }
+            target_preview:
+              type: [string, 'null']
+              description: First 200 characters of the reported content (moderation list only)
+            reviewed_by: { type: [integer, 'null'] }
+            reviewed_at: { type: [string, 'null'], format: date-time }
+            created_at: { type: string, format: date-time }
+    ReportPage:
+      allOf:
+        - { $ref: '#/components/schemas/PageMeta' }
+        - type: object
+          required: [items]
+          properties:
+            items: { type: array, items: { $ref: '#/components/schemas/Report' } }
+
+    # ---------- messaging
+    Conversation:
+      type: object
+      required: [id, other_user, unread_count]
+      properties:
+        id: { type: integer }
+        other_user: { $ref: '#/components/schemas/UserSummary' }
+        last_message:
+          oneOf:
+            - { $ref: '#/components/schemas/Message' }
+            - { type: 'null' }
+        unread_count: { type: integer }
+        last_message_at: { type: [string, 'null'], format: date-time }
+    ConversationPage:
+      allOf:
+        - { $ref: '#/components/schemas/PageMeta' }
+        - type: object
+          required: [items]
+          properties:
+            items: { type: array, items: { $ref: '#/components/schemas/Conversation' } }
+    Message:
+      type: object
+      required: [id, conversation_id, sender_id, body, created_at]
+      properties:
+        id: { type: integer }
+        conversation_id: { type: integer }
+        sender_id: { type: integer }
+        body: { type: string }
+        created_at: { type: string, format: date-time }
+    Notification:
+      type: object
+      required: [id, type, payload, is_read, created_at]
+      properties:
+        id: { type: integer }
+        type:
+          type: string
+          enum: [comment, reply, message, blood_response, blood_status, verification, report_outcome]
+        payload:
+          type: object
+          description: What the UI needs to show and link the notification
+          properties:
+            text: { type: string, examples: ['Rahim offered to donate for your O+ request'] }
+            link: { type: string, examples: [/blood/42] }
+          additionalProperties: true
+        is_read: { type: boolean }
+        created_at: { type: string, format: date-time }
+    NotificationPage:
+      allOf:
+        - { $ref: '#/components/schemas/PageMeta' }
+        - type: object
+          required: [items, unread_total]
+          properties:
+            items: { type: array, items: { $ref: '#/components/schemas/Notification' } }
+            unread_total: { type: integer }
+
+    # ---------- blood
+    BloodRequestCreate:
+      type: object
+      required: [blood_group, units_needed, urgency, hospital_name, address_text, district, needed_by, contact_phone]
+      properties:
+        patient_initials: { type: string, maxLength: 10, description: Never the full name }
+        blood_group: { $ref: '#/components/schemas/BloodGroup' }
+        units_needed: { type: integer, minimum: 1, maximum: 10 }
+        urgency: { $ref: '#/components/schemas/Urgency' }
+        hospital_name: { type: string, maxLength: 150 }
+        address_text: { type: string, maxLength: 255 }
+        district: { type: string }
+        needed_by: { type: string, format: date-time }
+        contact_phone: { type: string, pattern: '^\+?880?1[3-9][0-9]{8}$' }
+    BloodRequestUpdate:
+      type: object
+      properties:
+        units_needed: { type: integer, minimum: 1, maximum: 10 }
+        urgency: { $ref: '#/components/schemas/Urgency' }
+        hospital_name: { type: string, maxLength: 150 }
+        address_text: { type: string, maxLength: 255 }
+        needed_by: { type: string, format: date-time }
+        contact_phone: { type: string, pattern: '^\+?880?1[3-9][0-9]{8}$' }
+    BloodRequest:
+      type: object
+      required: [id, requester, blood_group, units_needed, urgency, hospital_name, district, needed_by, status, response_count, created_at]
+      properties:
+        id: { type: integer }
+        requester: { $ref: '#/components/schemas/UserSummary' }
+        patient_initials: { type: [string, 'null'] }
+        blood_group: { $ref: '#/components/schemas/BloodGroup' }
+        units_needed: { type: integer }
+        urgency: { $ref: '#/components/schemas/Urgency' }
+        hospital_name: { type: string }
+        address_text: { type: string }
+        district: { type: string }
+        approx_lat: { type: [number, 'null'] }
+        approx_lng: { type: [number, 'null'] }
+        contact_phone:
+          type: [string, 'null']
+          description: null unless the caller is the requester, an admin or an accepted donor
+        needed_by: { type: string, format: date-time }
+        status: { $ref: '#/components/schemas/BloodRequestStatus' }
+        response_count: { type: integer }
+        my_response_status:
+          type: [string, 'null']
+          enum: [pending, accepted, declined, withdrawn, null]
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+    BloodRequestPage:
+      allOf:
+        - { $ref: '#/components/schemas/PageMeta' }
+        - type: object
+          required: [items]
+          properties:
+            items: { type: array, items: { $ref: '#/components/schemas/BloodRequest' } }
+    StatusHistory:
+      type: object
+      required: [id, to_status, changed_by, created_at]
+      properties:
+        id: { type: integer }
+        from_status:
+          oneOf:
+            - { $ref: '#/components/schemas/BloodRequestStatus' }
+            - { type: 'null' }
+        to_status: { $ref: '#/components/schemas/BloodRequestStatus' }
+        changed_by: { $ref: '#/components/schemas/UserSummary' }
+        note: { type: [string, 'null'] }
+        created_at: { type: string, format: date-time }
+    BloodResponse:
+      type: object
+      required: [id, request_id, donor, status, created_at]
+      properties:
+        id: { type: integer }
+        request_id: { type: integer }
+        donor: { $ref: '#/components/schemas/Donor' }
+        message: { type: [string, 'null'] }
+        status: { type: string, enum: [pending, accepted, declined, withdrawn] }
+        created_at: { type: string, format: date-time }
+    Donor:
+      type: object
+      required: [id, full_name, blood_group]
+      properties:
+        id: { type: integer }
+        full_name: { type: string }
+        avatar_url: { type: [string, 'null'] }
+        blood_group: { $ref: '#/components/schemas/BloodGroup' }
+        district: { type: [string, 'null'] }
+        last_donation_date: { type: [string, 'null'], format: date }
+        impact_score: { type: integer }
+    DonorPage:
+      allOf:
+        - { $ref: '#/components/schemas/PageMeta' }
+        - type: object
+          required: [items]
+          properties:
+            items: { type: array, items: { $ref: '#/components/schemas/Donor' } }
+    MapPoint:
+      type: object
+      required: [layer, id, approx_lat, approx_lng, label]
+      properties:
+        layer: { type: string, enum: [requests, donors, reports] }
+        id: { type: integer }
+        approx_lat: { type: number }
+        approx_lng: { type: number }
+        label: { type: string, examples: ['O+ · Critical · Dhaka Medical'] }
+        urgency:
+          oneOf:
+            - { $ref: '#/components/schemas/Urgency' }
+            - { type: 'null' }
+        blood_group:
+          oneOf:
+            - { $ref: '#/components/schemas/BloodGroup' }
+            - { type: 'null' }
+        expires_at: { type: [string, 'null'], format: date-time }
+
+    # ---------- impact
+    ActivityCreate:
+      type: object
+      required: [type, title, description, evidence_media_ids]
+      properties:
+        type: { $ref: '#/components/schemas/ActivityType' }
+        title: { type: string, maxLength: 150 }
+        description: { type: string, maxLength: 2000 }
+        related_request_id: { type: [integer, 'null'], description: For blood_donation only }
+        evidence_media_ids:
+          type: array
+          minItems: 1
+          maxItems: 5
+          items: { type: integer }
+    Activity:
+      type: object
+      required: [id, user, type, title, description, status, evidence, created_at]
+      properties:
+        id: { type: integer }
+        user: { $ref: '#/components/schemas/UserSummary' }
+        type: { $ref: '#/components/schemas/ActivityType' }
+        title: { type: string }
+        description: { type: string }
+        related_request_id: { type: [integer, 'null'] }
+        status: { $ref: '#/components/schemas/ActivityStatus' }
+        evidence: { type: array, items: { $ref: '#/components/schemas/Media' } }
+        reviewed_by:
+          oneOf:
+            - { $ref: '#/components/schemas/UserSummary' }
+            - { type: 'null' }
+        review_note: { type: [string, 'null'] }
+        reviewed_at: { type: [string, 'null'], format: date-time }
+        points: { type: integer, description: Points this type is worth (50, 20, 10 or 5) }
+        created_at: { type: string, format: date-time }
+    ActivityPage:
+      allOf:
+        - { $ref: '#/components/schemas/PageMeta' }
+        - type: object
+          required: [items]
+          properties:
+            items: { type: array, items: { $ref: '#/components/schemas/Activity' } }
+    LedgerEntry:
+      type: object
+      required: [id, points, reason, created_at]
+      properties:
+        id: { type: integer }
+        activity_id: { type: [integer, 'null'], description: null for corrections }
+        points: { type: integer }
+        reason: { type: string }
+        created_at: { type: string, format: date-time }
+    LedgerPage:
+      allOf:
+        - { $ref: '#/components/schemas/PageMeta' }
+        - type: object
+          required: [items]
+          properties:
+            items: { type: array, items: { $ref: '#/components/schemas/LedgerEntry' } }
+
+    # ---------- health
+    HealthImport:
+      type: object
+      required: [id, file_name, row_count, error_count, status, created_at]
+      properties:
+        id: { type: integer }
+        file_name: { type: string }
+        row_count: { type: integer }
+        error_count: { type: integer }
+        errors:
+          type: array
+          items:
+            type: object
+            required: [row, message]
+            properties:
+              row: { type: integer }
+              message: { type: string, examples: ['Unknown district "Dhakka"'] }
+        status: { type: string, enum: [pending, validated, rejected] }
+        uploaded_by: { $ref: '#/components/schemas/UserSummary' }
+        validated_at: { type: [string, 'null'], format: date-time }
+        created_at: { type: string, format: date-time }
+    HealthImportPage:
+      allOf:
+        - { $ref: '#/components/schemas/PageMeta' }
+        - type: object
+          required: [items]
+          properties:
+            items: { type: array, items: { $ref: '#/components/schemas/HealthImport' } }
+
+    # ---------- campaigns and community reports
+    CampaignWrite:
+      type: object
+      properties:
+        title: { type: string, maxLength: 150 }
+        slug: { type: string, pattern: '^[a-z0-9-]{3,80}$' }
+        topic: { $ref: '#/components/schemas/CampaignTopic' }
+        body: { type: string, description: Markdown }
+        cover_media_id: { type: [integer, 'null'] }
+        starts_on: { type: [string, 'null'], format: date }
+        ends_on: { type: [string, 'null'], format: date }
+        status: { $ref: '#/components/schemas/CampaignStatus' }
+    Campaign:
+      type: object
+      required: [id, title, slug, topic, body, status, created_at]
+      properties:
+        id: { type: integer }
+        title: { type: string }
+        slug: { type: string }
+        topic: { $ref: '#/components/schemas/CampaignTopic' }
+        body: { type: string }
+        cover_url: { type: [string, 'null'] }
+        starts_on: { type: [string, 'null'], format: date }
+        ends_on: { type: [string, 'null'], format: date }
+        status: { $ref: '#/components/schemas/CampaignStatus' }
+        created_at: { type: string, format: date-time }
+    CampaignPage:
+      allOf:
+        - { $ref: '#/components/schemas/PageMeta' }
+        - type: object
+          required: [items]
+          properties:
+            items: { type: array, items: { $ref: '#/components/schemas/Campaign' } }
+    CommunityReportCreate:
+      type: object
+      required: [category, description, district]
+      properties:
+        category: { $ref: '#/components/schemas/CommunityReportCategory' }
+        description: { type: string, maxLength: 1000 }
+        district: { type: string }
+        approx_lat: { type: [number, 'null'] }
+        approx_lng: { type: [number, 'null'] }
+        media_id: { type: [integer, 'null'] }
+    CommunityReport:
+      type: object
+      required: [id, category, description, district, status, created_at]
+      properties:
+        id: { type: integer }
+        reporter: { $ref: '#/components/schemas/UserSummary' }
+        category: { $ref: '#/components/schemas/CommunityReportCategory' }
+        description: { type: string }
+        district: { type: string }
+        approx_lat: { type: [number, 'null'] }
+        approx_lng: { type: [number, 'null'] }
+        photo_url: { type: [string, 'null'] }
+        status: { $ref: '#/components/schemas/CommunityReportStatus' }
+        created_at: { type: string, format: date-time }
+    CommunityReportPage:
+      allOf:
+        - { $ref: '#/components/schemas/PageMeta' }
+        - type: object
+          required: [items]
+          properties:
+            items: { type: array, items: { $ref: '#/components/schemas/CommunityReport' } }
+
+x-websocket:
+  url: ws(s)://<host>/api/v1/ws?token=<access_token>
+  description: |
+    One socket per logged-in tab. The server closes it with code 4401 when the token is missing or expired.
+    The client then refreshes its token and reconnects with backoff (1 s, 2 s, 4 s, up to 30 s).
+    Every frame is JSON: `{ "event": "<name>", "data": { ... } }`. Everything sent here can also be fetched over REST (NFR-7).
+  server_to_client:
+    message.new:
+      data: Message schema
+      sent_to: the other member of the conversation
+    notification.new:
+      data: Notification schema
+      sent_to: the notification's user
+    blood_request.status_changed:
+      data: '{ request_id, from_status, to_status }'
+      sent_to: the requester and every donor who responded
+    blood_response.new:
+      data: BloodResponse schema
+      sent_to: the requester
+  client_to_server:
+    ping:
+      data: '{}'
+      reply: pong
+    typing:
+      data: '{ conversation_id }'
+      effect: sends typing to the other member (not stored)

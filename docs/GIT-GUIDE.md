@@ -2,7 +2,7 @@
 
 This applies to all five of us, every sprint. Your sprint file in `docs/sprints/` tells you **what** to build. This guide tells you **how** to get it into GitHub.
 
-Repo: https://github.com/RatulInnovates/KindCircle (private)
+Repo: https://github.com/RatulInnovates/KindCircle (public)
 Jira: https://bscse-team-gevtns82.atlassian.net/jira/software/projects/KC/boards/1
 
 ---

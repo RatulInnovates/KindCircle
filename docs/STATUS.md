@@ -33,7 +33,6 @@ Story owners per sprint are in `jira-backlog.csv` (Assignee column).
 
 ## Open decisions
 - Free MySQL host (TiDB Cloud Serverless or Aiven)
-- Repo public or private? Branch protection needs public, or a paid plan.
 - Email/push notifications: keep or defer
 - Whether to shift sprint dates now that Sprint 1 has overrun
 
@@ -49,7 +48,7 @@ Story owners per sprint are in `jira-backlog.csv` (Assignee column).
   - Assignee format is `{"assignee": {"accountId": "..."}}`.
   - Sprint `update` clears any field you omit, so resend name and goal every time.
   - Sprint start/close is `manageJiraSprint` via executeDestructive.
-- GitHub: https://github.com/RatulInnovates/KindCircle (owner: Ratul)
+- GitHub: https://github.com/RatulInnovates/KindCircle (public, owner: Ratul)
 
 ## Session log
 - **2026-12-01**: Added `CLAUDE.md`, `docs/STATUS.md`, `docs/GIT-GUIDE.md` and `docs/sprints/sprint-01.md` (the sprint-file system).

@@ -28,7 +28,10 @@
 **KC-11 Repo rules.** The repo belongs to Ratul's personal account, so Ratul has to click the settings while Bahar decides what they are.
 1. Ratul: *Settings → Collaborators → Add people*. Add all four teammates with Write access.
 2. *Settings → General → Pull Requests*. Allow **merge commits** only and tick "Automatically delete head branches".
-3. Branch protection on `main` isn't available for **private** repos on a free personal account. Either make the repo public or follow the "no direct push to main" rule by convention. Record the choice in `docs/STATUS.md`.
+3. Protect `main`. Go to *Settings → Rules → Rulesets → New branch ruleset*, target `main`, and turn on:
+   - Require a pull request before merging, with 1 approval
+   - Block force pushes
+   - Restrict deletions
 4. Optional: install the **GitHub for Jira** app so branches and PRs show up on the KC cards. Our naming already includes the keys.
 
 There's no code for KC-11. Close it in Jira once the steps are done.

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="640" viewBox="0 0 360 640" font-family="Inter, system-ui, sans-serif">
+<rect width="360" height="640" fill="#F8FAFC" stroke="#475569" rx="20"/>
+<rect x="0" y="0" width="360" height="56" rx="0" fill="#fff" stroke="#CBD5E1"/>
+<text x="16" y="35" font-size="18" fill="#0F172A" font-weight="700" text-anchor="start">KindCircle</text>
+<text x="16" y="120" font-size="24" fill="#0F172A" font-weight="700" text-anchor="start">Welcome back</text>
+<text x="16" y="146" font-size="13" fill="#475569" font-weight="400" text-anchor="start">Log in to help and get help.</text>
+<text x="16" y="174" font-size="12" fill="#0F172A" font-weight="600" text-anchor="start">Email</text>
+<rect x="16" y="180" width="328" height="40" rx="8" fill="#fff" stroke="#CBD5E1"/>
+<text x="26" y="205.0" font-size="13" fill="#94A3B8" font-weight="400" text-anchor="start">you@example.com</text>
+<text x="16" y="244" font-size="12" fill="#0F172A" font-weight="600" text-anchor="start">Password</text>
+<rect x="16" y="250" width="328" height="40" rx="8" fill="#fff" stroke="#CBD5E1"/>
+<text x="26" y="275.0" font-size="13" fill="#94A3B8" font-weight="400" text-anchor="start">••••••••</text>
+<rect x="16" y="302" width="328" height="44" rx="10" fill="#0F766E" stroke="#0F766E"/>
+<text x="180.0" y="329" font-size="14" fill="#fff" font-weight="600" text-anchor="middle">Log in</text>
+<rect x="16" y="354" width="328" height="44" rx="10" fill="#fff" stroke="#fff"/>
+<text x="180.0" y="381" font-size="14" fill="#0F766E" font-weight="600" text-anchor="middle">Create an account</text>
+<text x="16" y="419" font-size="11" fill="#7C3AED" font-style="italic">Error: banner above the form: &quot;Email or password is</text>
+<text x="16" y="435" font-size="11" fill="#7C3AED" font-style="italic">wrong.&quot;</text>
+<text x="16" y="453" font-size="11" fill="#7C3AED" font-style="italic">Loading: button shows spinner, inputs disabled.</text>
+
+</svg>

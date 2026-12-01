@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="640" viewBox="0 0 360 640" font-family="Inter, system-ui, sans-serif">
+<rect width="360" height="640" fill="#F8FAFC" stroke="#475569" rx="20"/>
+<rect x="0" y="0" width="360" height="56" rx="0" fill="#fff" stroke="#CBD5E1"/>
+<text x="16" y="34" font-size="20" fill="#0F172A" font-weight="400" text-anchor="start">←</text>
+<text x="44" y="35" font-size="18" fill="#0F172A" font-weight="700" text-anchor="start">Find donors</text>
+<rect x="16" y="72" width="42" height="30" rx="15" fill="#CCFBF1" stroke="#0F766E"/>
+<text x="37.0" y="92" font-size="12" fill="#0F766E" font-weight="600" text-anchor="middle">O+ ▾</text>
+<rect x="64" y="72" width="63" height="30" rx="15" fill="#fff" stroke="#CBD5E1"/>
+<text x="95.5" y="92" font-size="12" fill="#475569" font-weight="600" text-anchor="middle">Dhaka ▾</text>
+<rect x="133" y="72" width="91" height="30" rx="15" fill="#fff" stroke="#CBD5E1"/>
+<text x="178.5" y="92" font-size="12" fill="#475569" font-weight="600" text-anchor="middle">Available ✓</text>
+<rect x="230" y="72" width="98" height="30" rx="15" fill="#fff" stroke="#CBD5E1"/>
+<text x="279.0" y="92" font-size="12" fill="#475569" font-weight="600" text-anchor="middle">Compatible ✓</text>
+<text x="16" y="126" font-size="12" fill="#475569" font-weight="400" text-anchor="start">12 donors · eligible (last donation ≥ 90 days)</text>
+<rect x="16" y="134" width="328" height="114" rx="10" fill="#fff" stroke="#CBD5E1"/>
+<circle cx="44" cy="162" r="16" fill="#E2E8F0"/>
+<text x="70" y="160" font-size="14" fill="#0F172A" font-weight="600" text-anchor="start">Karim Hossain</text>
+<text x="70" y="180" font-size="12" fill="#475569" font-weight="400" text-anchor="start">O+ · Dhaka · last donated Jul 2026</text>
+<text x="70" y="200" font-size="12" fill="#475569" font-weight="400" text-anchor="start">Impact 120</text>
+<text x="28" y="228" font-size="12" fill="#475569" font-weight="600" text-anchor="start">Message</text>
+<rect x="16" y="258" width="328" height="114" rx="10" fill="#fff" stroke="#CBD5E1"/>
+<circle cx="44" cy="286" r="16" fill="#E2E8F0"/>
+<text x="70" y="284" font-size="14" fill="#0F172A" font-weight="600" text-anchor="start">Nusrat Jahan</text>
+<text x="70" y="304" font-size="12" fill="#475569" font-weight="400" text-anchor="start">O- · Dhaka · last donated Mar 2026</text>
+<text x="70" y="324" font-size="12" fill="#475569" font-weight="400" text-anchor="start">Impact 120</text>
+<text x="28" y="352" font-size="12" fill="#475569" font-weight="600" text-anchor="start">Message</text>
+<rect x="16" y="382" width="328" height="114" rx="10" fill="#fff" stroke="#CBD5E1"/>
+<circle cx="44" cy="410" r="16" fill="#E2E8F0"/>
+<text x="70" y="408" font-size="14" fill="#0F172A" font-weight="600" text-anchor="start">Tanvir Ahmed</text>
+<text x="70" y="428" font-size="12" fill="#475569" font-weight="400" text-anchor="start">O+ · Dhaka · never donated here</text>
+<text x="70" y="448" font-size="12" fill="#475569" font-weight="400" text-anchor="start">Impact 120</text>
+<text x="28" y="476" font-size="12" fill="#475569" font-weight="600" text-anchor="start">Message</text>
+<text x="16" y="519" font-size="11" fill="#7C3AED" font-style="italic">No phone numbers in this list. Empty: &quot;No donors match.</text>
+<text x="16" y="535" font-size="11" fill="#7C3AED" font-style="italic">Try a nearby district.&quot;</text>
+<rect x="0" y="584" width="360" height="56" fill="#fff" stroke="#CBD5E1"/><circle cx="36.0" cy="604" r="8" fill="none" stroke="#475569" stroke-width="2"/><text x="36.0" y="628" font-size="11" fill="#475569" font-weight="600" text-anchor="middle">Home</text><circle cx="108.0" cy="604" r="8" fill="none" stroke="#0F766E" stroke-width="2"/><text x="108.0" y="628" font-size="11" fill="#0F766E" font-weight="600" text-anchor="middle">Blood</text><circle cx="180.0" cy="604" r="8" fill="none" stroke="#475569" stroke-width="2"/><text x="180.0" y="628" font-size="11" fill="#475569" font-weight="600" text-anchor="middle">Map</text><circle cx="252.0" cy="604" r="8" fill="none" stroke="#475569" stroke-width="2"/><text x="252.0" y="628" font-size="11" fill="#475569" font-weight="600" text-anchor="middle">Chat</text><circle cx="324.0" cy="604" r="8" fill="none" stroke="#475569" stroke-width="2"/><text x="324.0" y="628" font-size="11" fill="#475569" font-weight="600" text-anchor="middle">Me</text>
+</svg>

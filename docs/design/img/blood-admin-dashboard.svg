@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="706" viewBox="0 0 360 706" font-family="Inter, system-ui, sans-serif">
+<rect width="360" height="706" fill="#F8FAFC" stroke="#475569" rx="20"/>
+<rect x="0" y="0" width="360" height="56" rx="0" fill="#fff" stroke="#CBD5E1"/>
+<text x="16" y="35" font-size="18" fill="#0F172A" font-weight="700" text-anchor="start">Admin</text>
+<rect x="16.0" y="72" width="160.0" height="64" rx="10" fill="#fff" stroke="#CBD5E1"/>
+<text x="28.0" y="104" font-size="22" fill="#0F172A" font-weight="800" text-anchor="start">1,248</text>
+<text x="28.0" y="124" font-size="11" fill="#475569" font-weight="400" text-anchor="start">Users</text>
+<rect x="184.0" y="72" width="160.0" height="64" rx="10" fill="#fff" stroke="#CBD5E1"/>
+<text x="196.0" y="104" font-size="22" fill="#0F172A" font-weight="800" text-anchor="start">3,902</text>
+<text x="196.0" y="124" font-size="11" fill="#475569" font-weight="400" text-anchor="start">Posts</text>
+<rect x="16.0" y="144" width="160.0" height="64" rx="10" fill="#fff" stroke="#CBD5E1"/>
+<text x="28.0" y="176" font-size="22" fill="#0F172A" font-weight="800" text-anchor="start">7</text>
+<text x="28.0" y="196" font-size="11" fill="#475569" font-weight="400" text-anchor="start">Open reports →</text>
+<rect x="184.0" y="144" width="160.0" height="64" rx="10" fill="#fff" stroke="#CBD5E1"/>
+<text x="196.0" y="176" font-size="22" fill="#0F172A" font-weight="800" text-anchor="start">15</text>
+<text x="196.0" y="196" font-size="11" fill="#475569" font-weight="400" text-anchor="start">Open blood requests →</text>
+<rect x="16.0" y="216" width="160.0" height="64" rx="10" fill="#fff" stroke="#CBD5E1"/>
+<text x="28.0" y="248" font-size="22" fill="#0F172A" font-weight="800" text-anchor="start">9</text>
+<text x="28.0" y="268" font-size="11" fill="#475569" font-weight="400" text-anchor="start">Pending verifications →</text>
+<rect x="184.0" y="216" width="160.0" height="64" rx="10" fill="#fff" stroke="#CBD5E1"/>
+<text x="196.0" y="248" font-size="22" fill="#0F172A" font-weight="800" text-anchor="start">1</text>
+<text x="196.0" y="268" font-size="11" fill="#475569" font-weight="400" text-anchor="start">Pending health import →</text>
+<text x="16" y="307" font-size="15" fill="#0F172A" font-weight="700" text-anchor="start">Needs attention</text>
+<rect x="16" y="319" width="328" height="118" rx="10" fill="#fff" stroke="#CBD5E1"/>
+<rect x="28" y="331" width="38.0" height="20" rx="6" fill="#FEF3C7" stroke="#FEF3C7"/>
+<text x="47.0" y="345" font-size="11" fill="#B45309" font-weight="700" text-anchor="middle">Open</text>
+<text x="28" y="371" font-size="14" fill="#0F172A" font-weight="600" text-anchor="start">Report: misinformation on a post</text>
+<text x="28" y="391" font-size="12" fill="#475569" font-weight="400" text-anchor="start">3 h old · 2 reports</text>
+<text x="28" y="419" font-size="12" fill="#475569" font-weight="600" text-anchor="start">Review</text>
+<rect x="16" y="447" width="328" height="118" rx="10" fill="#fff" stroke="#CBD5E1"/>
+<rect x="28" y="459" width="57.5" height="20" rx="6" fill="#FEF3C7" stroke="#FEF3C7"/>
+<text x="56.75" y="473" font-size="11" fill="#B45309" font-weight="700" text-anchor="middle">Pending</text>
+<text x="28" y="499" font-size="14" fill="#0F172A" font-weight="600" text-anchor="start">Health import dengue-2026-w48.csv</text>
+<text x="28" y="519" font-size="12" fill="#475569" font-weight="400" text-anchor="start">312 rows · 2 errors</text>
+<text x="28" y="547" font-size="12" fill="#475569" font-weight="600" text-anchor="start">Review</text>
+<text x="16" y="590" font-size="15" fill="#0F172A" font-weight="700" text-anchor="start">Users</text>
+<text x="16" y="614" font-size="12" fill="#0F172A" font-weight="600" text-anchor="start"></text>
+<rect x="16" y="620" width="328" height="40" rx="8" fill="#fff" stroke="#CBD5E1"/>
+<text x="26" y="645.0" font-size="13" fill="#94A3B8" font-weight="400" text-anchor="start">Search name or email…</text>
+<text x="16" y="685" font-size="11" fill="#7C3AED" font-style="italic">Desktop: sidebar nav + tables; mobile shows these cards.</text>
+
+</svg>

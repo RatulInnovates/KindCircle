@@ -43,7 +43,7 @@ postman/    collection + environments
 
 ## 4. Phases (slide 13) → Jira epics
 
-Order is fixed by dependency: foundation → social → humanitarian → health → hardening. Dates are left to the team; treat each phase as roughly one sprint.
+Order is fixed by dependency: foundation → social → humanitarian → health → hardening. One phase = one 5-day sprint (dates and live state are in [docs/STATUS.md](docs/STATUS.md)). Each sprint's per-member breakdown, with git commands, is in `docs/sprints/sprint-NN.md`. How to push work: [docs/GIT-GUIDE.md](docs/GIT-GUIDE.md).
 
 | Phase / Epic | Goal | Done when |
 |--------------|------|-----------|

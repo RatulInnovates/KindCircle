@@ -1,6 +1,6 @@
 # Sprint 1: Repo Audit & Requirements
 
-**Jira sprint id:** 2 · **Epic:** KC-1 · **Dates:** 2026-11-23 → 2026-11-28 (overran, still active on 2026-12-01)
+**Jira sprint id:** 2 · **Epic:** KC-1 · **Dates:** 2026-11-23 → **2026-12-03** (extended from Nov 28)
 **Sprint goal:** repo ready, plus the SRS, wireframes, API contract and ER diagram, all reviewed and merged to `main`.
 **Model:** Opus for everything this sprint (it's design and planning work).
 **How to push:** [docs/GIT-GUIDE.md](../GIT-GUIDE.md), section B.

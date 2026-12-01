@@ -4,37 +4,37 @@ This is the living summary, carried between Claude sessions. **Update it at the 
 
 ## Snapshot (as of 2026-12-01)
 
-- **Current sprint:** Sprint 1 (Jira sprint id 2) is still active, 3 days past its planned end (Nov 28). KC-11 is In Progress and KC-12…16 are To Do.
-- **Next:** finish Sprint 1, then close it in Jira, start Sprint 2 and generate `docs/sprints/sprint-02.md`.
-- **Schedule risk:** the sprints are contiguous with no slack, so Sprint 1 is already overrunning into Sprint 2 (Nov 28 → Dec 3). Consider shifting later sprint dates.
+- **Current sprint:** Sprint 1 (Jira sprint id 2) is active and was extended to **Dec 3**. KC-11 is In Progress and KC-12…16 are To Do.
+- **Next:** finish Sprint 1 by Dec 3, then close it in Jira, start Sprint 2 and generate `docs/sprints/sprint-02.md`.
+- **Schedule:** on 2026-12-01 everything after Sprint 1 moved back 5 days. The final sprint now ends **Jan 17, 2027**. There's still no slack.
 - **Code:** none yet. The repo has the plan, the backlog, the guides and the PR template.
 
 ## Sprint calendar (5 days each, 09:00 +06)
 
 | Sprint | Jira id | Epic | Stories | Dates | State | Sprint file |
 |---|---|---|---|---|---|---|
-| 1 Repo Audit & Requirements | 2 | KC-1 | KC-11…16 | Nov 23 → Nov 28 | active | [sprint-01.md](sprints/sprint-01.md) |
-| 2 Foundation, API & DB | 3 | KC-2 | KC-17…21 | Nov 28 → Dec 3 | future | – |
-| 3 Identity & Profiles | 4 | KC-3 | KC-22…26 | Dec 3 → Dec 8 | future | – |
-| 4 Social Networking | 5 | KC-4 | KC-27…32 | Dec 8 → Dec 13 | future | – |
-| 5 Messaging & Notifications | 6 | KC-5 | KC-33…35 | Dec 13 → Dec 18 | future | – |
-| 6 Blood Coordination | 7 | KC-6 | KC-36…41 | Dec 18 → Dec 23 | future | – |
-| 7 Verification & Impact Ledger | 8 | KC-7 | KC-42…45 | Dec 23 → Dec 28 | future | – |
-| 8 Health Intelligence MVP | 9 | KC-8 | KC-46…49 | Dec 28 → Jan 2 | future | – |
-| 9 Campaigns & Community Reports | 10 | KC-9 | KC-50…53 | Jan 2 → Jan 7 | future | – |
-| 10 Testing, Security & Deployment | 11 | KC-10 | KC-54…61 | Jan 7 → Jan 12 | future | – |
+| 1 Repo Audit & Requirements | 2 | KC-1 | KC-11…16 | Nov 23 → Dec 3 (extended) | active | [sprint-01.md](sprints/sprint-01.md) |
+| 2 Foundation, API & DB | 3 | KC-2 | KC-17…21 | Dec 3 → Dec 8 | future | – |
+| 3 Identity & Profiles | 4 | KC-3 | KC-22…26 | Dec 8 → Dec 13 | future | – |
+| 4 Social Networking | 5 | KC-4 | KC-27…32 | Dec 13 → Dec 18 | future | – |
+| 5 Messaging & Notifications | 6 | KC-5 | KC-33…35 | Dec 18 → Dec 23 | future | – |
+| 6 Blood Coordination | 7 | KC-6 | KC-36…41 | Dec 23 → Dec 28 | future | – |
+| 7 Verification & Impact Ledger | 8 | KC-7 | KC-42…45 | Dec 28 → Jan 2 | future | – |
+| 8 Health Intelligence MVP | 9 | KC-8 | KC-46…49 | Jan 2 → Jan 7 | future | – |
+| 9 Campaigns & Community Reports | 10 | KC-9 | KC-50…53 | Jan 7 → Jan 12 | future | – |
+| 10 Testing, Security & Deployment | 11 | KC-10 | KC-54…61 | Jan 12 → Jan 17 | future | – |
 
 Story owners per sprint are in `jira-backlog.csv` (Assignee column).
 
 ## Decisions made
 - Stack: React 18 + Vite, FastAPI, MySQL 8, Leaflet, WebSocket. External APIs: Nominatim and Open-Meteo.
 - Git: one branch per story, `feature/KC-<n>-<slug>`, PR to `main`, **merge commit** (no squash), Bahar reviews cross-layer PRs.
-- Sprints: 5 days, back to back, starting 2026-11-23.
+- Sprints: 5 days, back to back, starting 2026-11-23. Sprint 1 was extended to Dec 3 and the rest shifted 5 days (decided 2026-12-01).
+- Repo is public. Protect `main` with a GitHub ruleset (Ratul clicks it, as KC-11).
 
 ## Open decisions
 - Free MySQL host (TiDB Cloud Serverless or Aiven)
 - Email/push notifications: keep or defer
-- Whether to shift sprint dates now that Sprint 1 has overrun
 
 ## Reference
 - Jira site `bscse-team-gevtns82.atlassian.net`, cloudId `7fcfd4a1-e940-42b3-b8d6-1bba9c5d5bc4`, project `KC`, board id `1`
@@ -51,5 +51,6 @@ Story owners per sprint are in `jira-backlog.csv` (Assignee column).
 - GitHub: https://github.com/RatulInnovates/KindCircle (public, owner: Ratul)
 
 ## Session log
+- **2026-12-01**: Extended Sprint 1 to Dec 3 and shifted Sprints 2–10 by 5 days in Jira, so the project now ends Jan 17.
 - **2026-12-01**: Added `CLAUDE.md`, `docs/STATUS.md`, `docs/GIT-GUIDE.md` and `docs/sprints/sprint-01.md` (the sprint-file system).
 - **2026-11-23**: Wrote plan.md and the backlog CSV, created Jira project KC (10 epics, 51 stories), assigned everyone, dated the 10 sprints and started Sprint 1.

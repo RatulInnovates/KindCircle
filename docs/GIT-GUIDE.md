@@ -137,3 +137,25 @@ Sumaiya and Urbashi both work inside `frontend/`. Keep to your own feature folde
 | `rejected ... fetch first` on push | `git pull origin <your-branch>` then `git push` |
 | `Permission denied` / 403 | You haven't accepted the GitHub invite, or you're signed in with another account |
 | Want to throw away local changes to one file | `git restore <file>` |
+
+---
+
+## G. Taking your files from a handoff branch
+
+Sometimes Claude drafts a whole sprint at once and puts it on a branch called `sprint/NN-handoff`. That branch is **never merged**. Each of you copies only your own files from it onto your own feature branch, so your commits come from your account.
+
+```bash
+git checkout main && git pull origin main
+git checkout -b feature/KC-16-er-diagram          # your branch from the sprint file
+git fetch origin sprint/01-handoff                # download the drafts (this changes nothing in your folder)
+git checkout origin/sprint/01-handoff -- db/er-diagram.md   # copy just your file(s)
+# read the file, edit it, make it yours
+git add db/er-diagram.md
+git commit -m "KC-16: add ER diagram for core and social tables"
+git push -u origin feature/KC-16-er-diagram
+```
+
+- The `--` matters: it means "copy these files", not "switch branch". You stay on your own branch.
+- To commit in steps, run the `git checkout origin/... -- <file>` line once per file and commit in between.
+- Never open a PR from the handoff branch itself, and never copy someone else's files.
+- Check the commit is yours with `git log -1 --format="%an <%ae>"`. It should show your own name and GitHub email (section A step 3).

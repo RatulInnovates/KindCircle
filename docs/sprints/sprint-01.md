@@ -21,6 +21,22 @@
 - Ratul and Sadek must use the same entity and field names: API schemas must match the ER tables. Agree on them on day 1.
 - Sumaiya pushes `tokens.md` first. Urbashi uses the same colours and type.
 
+## Your draft is ready (added 2026-12-01)
+
+Claude drafted every deliverable together, so the names already match across the SRS, the API contract and the ER diagram. The drafts are on the branch **`sprint/01-handoff`**. That branch is never merged. Each of you copies **only your own files** onto your own feature branch and commits them from your own account, so the work counts as yours. The steps are in [GIT-GUIDE.md section G](../GIT-GUIDE.md#g-taking-your-files-from-a-handoff-branch).
+
+Before you commit, **read your files and change anything you disagree with.** You present this at the demo. The commands in each section below already include the copy step.
+
+| Member | Files to copy from `sprint/01-handoff` |
+|---|---|
+| Bahar | `docs/srs.md` |
+| Sumaiya | `docs/design/tokens.md`, `docs/design/social-wireframes.md`, `docs/design/img/social-*.svg` |
+| Urbashi | `docs/design/blood-map-dashboard-wireframes.md`, `docs/design/img/blood-*.svg` |
+| Ratul | `docs/api-contract.yaml` |
+| Sadek | `db/er-diagram.md` |
+
+The wireframes are low-fidelity SVGs that GitHub renders. You can replace them with Figma exports later under the same file names.
+
 ---
 
 ## Bahar: KC-11, KC-12
@@ -49,7 +65,9 @@ Source: the slides and `plan.md`.
 ```bash
 git checkout main && git pull origin main
 git checkout -b feature/KC-12-srs
-# write docs/srs.md
+git fetch origin sprint/01-handoff
+git checkout origin/sprint/01-handoff -- docs/srs.md
+# read it, edit what you want, then:
 git add docs/srs.md
 git commit -m "KC-12: add SRS draft with roles and user stories"
 git push -u origin feature/KC-12-srs
@@ -64,12 +82,16 @@ Open the PR and ask **all four** to review it, since everyone builds on it.
 ```bash
 git checkout main && git pull origin main
 git checkout -b feature/KC-13-social-wireframes
+git fetch origin sprint/01-handoff
+# 1) tokens first, so Urbashi can use them
+git checkout origin/sprint/01-handoff -- docs/design/tokens.md
 git add docs/design/tokens.md
 git commit -m "KC-13: add design tokens"
 git push -u origin feature/KC-13-social-wireframes
-# ...continue screens, commit per screen
+# 2) the screens and their images
+git checkout origin/sprint/01-handoff -- docs/design/social-wireframes.md docs/design/img/social-login.svg docs/design/img/social-register.svg docs/design/img/social-feed.svg docs/design/img/social-composer.svg docs/design/img/social-post-detail.svg docs/design/img/social-profile.svg docs/design/img/social-report-dialog.svg
 git add docs/design/social-wireframes.md docs/design/img/
-git commit -m "KC-13: add feed and profile wireframes"
+git commit -m "KC-13: add social screen wireframes"
 git push
 ```
 Reviewers: Bahar and Urbashi.
@@ -80,6 +102,8 @@ Reviewers: Bahar and Urbashi.
 ```bash
 git checkout main && git pull origin main
 git checkout -b feature/KC-14-blood-map-wireframes
+git fetch origin sprint/01-handoff
+git checkout origin/sprint/01-handoff -- docs/design/blood-map-dashboard-wireframes.md docs/design/img/blood-request-form.svg docs/design/img/blood-request-detail.svg docs/design/img/blood-donor-list.svg docs/design/img/blood-responses.svg docs/design/img/blood-map.svg docs/design/img/blood-health-dashboard.svg docs/design/img/blood-admin-dashboard.svg
 git add docs/design/blood-map-dashboard-wireframes.md docs/design/img/
 git commit -m "KC-14: add blood request and donor screens"
 git push -u origin feature/KC-14-blood-map-wireframes
@@ -99,6 +123,8 @@ Check it in https://editor.swagger.io before pushing.
 ```bash
 git checkout main && git pull origin main
 git checkout -b feature/KC-15-api-contract
+git fetch origin sprint/01-handoff
+git checkout origin/sprint/01-handoff -- docs/api-contract.yaml
 git add docs/api-contract.yaml
 git commit -m "KC-15: draft auth and social endpoints"
 git push -u origin feature/KC-15-api-contract
@@ -117,6 +143,8 @@ Reviewers: Bahar and Sadek (names must match the ER), plus one frontend person.
 ```bash
 git checkout main && git pull origin main
 git checkout -b feature/KC-16-er-diagram
+git fetch origin sprint/01-handoff
+git checkout origin/sprint/01-handoff -- db/er-diagram.md
 git add db/er-diagram.md
 git commit -m "KC-16: add ER diagram for core and social tables"
 git push -u origin feature/KC-16-er-diagram

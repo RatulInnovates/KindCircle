@@ -7,6 +7,7 @@ This is the living summary, carried between Claude sessions. **Update it at the 
 - **Current sprint:** Sprint 1 (Jira sprint id 2) is active and was extended to **Dec 3**. KC-11 is In Progress and KC-12…16 are To Do.
 - **Next:** finish Sprint 1 by Dec 3, then close it in Jira, start Sprint 2 and generate `docs/sprints/sprint-02.md`.
 - **Schedule:** on 2026-12-01 everything after Sprint 1 moved back 5 days. The final sprint now ends **Jan 17, 2027**. There's still no slack.
+- **Drafts:** all Sprint 1 deliverables (SRS, tokens, 14 wireframes, API contract, ER diagram) are on the `sprint/01-handoff` branch. Each member copies their own files onto their feature branch and opens their PR (sprint-01.md, GIT-GUIDE section G).
 - **Code:** none yet. The repo has the plan, the backlog, the guides and the PR template.
 
 ## Sprint calendar (5 days each, 09:00 +06)
@@ -31,6 +32,8 @@ Story owners per sprint are in `jira-backlog.csv` (Assignee column).
 - Git: one branch per story, `feature/KC-<n>-<slug>`, PR to `main`, **merge commit** (no squash), Bahar reviews cross-layer PRs.
 - Sprints: 5 days, back to back, starting 2026-11-23. Sprint 1 was extended to Dec 3 and the rest shifted 5 days (decided 2026-12-01).
 - Repo is public. Protect `main` with a GitHub ruleset (Ratul clicks it, as KC-11).
+- "Build sprint N" means Claude drafts everyone's part on `sprint/NN-handoff`, and each member commits their own files from their own account (decided 2026-12-01).
+- Moderators also act as verifiers (no separate verifier role). Points: blood donation 50, volunteering 20, campaign 10, community report 5 (SRS draft, 2026-12-01).
 
 ## Open decisions
 - Free MySQL host (TiDB Cloud Serverless or Aiven)
@@ -51,6 +54,7 @@ Story owners per sprint are in `jira-backlog.csv` (Assignee column).
 - GitHub: https://github.com/RatulInnovates/KindCircle (public, owner: Ratul)
 
 ## Session log
+- **2026-12-01**: Built Sprint 1 for everyone on `sprint/01-handoff`: SRS, design tokens, 7 social and 7 blood/map/dashboard wireframes (SVG), OpenAPI 3.1 contract (50 paths, validated) and ER diagram (27 tables, enums match the contract). Added the handoff flow to sprint-01.md, GIT-GUIDE section G and CLAUDE.md.
 - **2026-12-01**: Extended Sprint 1 to Dec 3 and shifted Sprints 2–10 by 5 days in Jira, so the project now ends Jan 17.
 - **2026-12-01**: Added `CLAUDE.md`, `docs/STATUS.md`, `docs/GIT-GUIDE.md` and `docs/sprints/sprint-01.md` (the sprint-file system).
 - **2026-11-23**: Wrote plan.md and the backlog CSV, created Jira project KC (10 epics, 51 stories), assigned everyone, dated the 10 sprints and started Sprint 1.

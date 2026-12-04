@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="640" viewBox="0 0 360 640" font-family="Inter, system-ui, sans-serif">
+<rect width="360" height="640" fill="#F8FAFC" stroke="#475569" rx="20"/>
+<rect x="0" y="0" width="360" height="56" rx="0" fill="#fff" stroke="#CBD5E1"/>
+<text x="16" y="34" font-size="20" fill="#0F172A" font-weight="400" text-anchor="start">←</text>
+<text x="44" y="35" font-size="18" fill="#0F172A" font-weight="700" text-anchor="start">Request blood</text>
+<text x="16" y="86" font-size="12" fill="#0F172A" font-weight="400" text-anchor="start">Blood group</text>
+<rect x="16" y="94" width="28" height="30" rx="15" fill="#fff" stroke="#CBD5E1"/>
+<text x="30.0" y="114" font-size="12" fill="#475569" font-weight="600" text-anchor="middle">A+</text>
+<rect x="50" y="94" width="28" height="30" rx="15" fill="#fff" stroke="#CBD5E1"/>
+<text x="64.0" y="114" font-size="12" fill="#475569" font-weight="600" text-anchor="middle">A-</text>
+<rect x="84" y="94" width="28" height="30" rx="15" fill="#fff" stroke="#CBD5E1"/>
+<text x="98.0" y="114" font-size="12" fill="#475569" font-weight="600" text-anchor="middle">B+</text>
+<rect x="118" y="94" width="28" height="30" rx="15" fill="#fff" stroke="#CBD5E1"/>
+<text x="132.0" y="114" font-size="12" fill="#475569" font-weight="600" text-anchor="middle">B-</text>
+<rect x="152" y="94" width="35" height="30" rx="15" fill="#fff" stroke="#CBD5E1"/>
+<text x="169.5" y="114" font-size="12" fill="#475569" font-weight="600" text-anchor="middle">AB+</text>
+<rect x="193" y="94" width="35" height="30" rx="15" fill="#fff" stroke="#CBD5E1"/>
+<text x="210.5" y="114" font-size="12" fill="#475569" font-weight="600" text-anchor="middle">AB-</text>
+<rect x="234" y="94" width="28" height="30" rx="15" fill="#CCFBF1" stroke="#0F766E"/>
+<text x="248.0" y="114" font-size="12" fill="#0F766E" font-weight="600" text-anchor="middle">O+</text>
+<rect x="268" y="94" width="28" height="30" rx="15" fill="#fff" stroke="#CBD5E1"/>
+<text x="282.0" y="114" font-size="12" fill="#475569" font-weight="600" text-anchor="middle">O-</text>
+<text x="16" y="148" font-size="12" fill="#0F172A" font-weight="400" text-anchor="start">How urgent?</text>
+<rect x="16" y="156" width="56" height="30" rx="15" fill="#fff" stroke="#CBD5E1"/>
+<text x="44.0" y="176" font-size="12" fill="#475569" font-weight="600" text-anchor="middle">Normal</text>
+<rect x="78" y="156" width="56" height="30" rx="15" fill="#fff" stroke="#CBD5E1"/>
+<text x="106.0" y="176" font-size="12" fill="#475569" font-weight="600" text-anchor="middle">Urgent</text>
+<rect x="140" y="156" width="84" height="30" rx="15" fill="#CCFBF1" stroke="#0F766E"/>
+<text x="182.0" y="176" font-size="12" fill="#0F766E" font-weight="600" text-anchor="middle">⚠ Critical</text>
+<text x="16.0" y="208" font-size="12" fill="#0F172A" font-weight="600" text-anchor="start">Units</text>
+<rect x="16.0" y="214" width="160.0" height="40" rx="8" fill="#fff" stroke="#CBD5E1"/>
+<text x="26.0" y="239" font-size="13" fill="#94A3B8" font-weight="400" text-anchor="start">2</text>
+<text x="184.0" y="208" font-size="12" fill="#0F172A" font-weight="600" text-anchor="start">Needed by</text>
+<rect x="184.0" y="214" width="160.0" height="40" rx="8" fill="#fff" stroke="#CBD5E1"/>
+<text x="194.0" y="239" font-size="13" fill="#94A3B8" font-weight="400" text-anchor="start">Today 18:00</text>
+<text x="16" y="278" font-size="12" fill="#0F172A" font-weight="600" text-anchor="start">Hospital</text>
+<rect x="16" y="284" width="328" height="40" rx="8" fill="#fff" stroke="#CBD5E1"/>
+<text x="26" y="309.0" font-size="13" fill="#94A3B8" font-weight="400" text-anchor="start">Dhaka Medical College Hospital</text>
+<text x="16" y="348" font-size="12" fill="#0F172A" font-weight="600" text-anchor="start">Address</text>
+<rect x="16" y="354" width="328" height="40" rx="8" fill="#fff" stroke="#CBD5E1"/>
+<text x="26" y="379.0" font-size="13" fill="#94A3B8" font-weight="400" text-anchor="start">Start typing… (suggestions appear)</text>
+<text x="16" y="418" font-size="12" fill="#0F172A" font-weight="600" text-anchor="start">District</text>
+<rect x="16" y="424" width="328" height="40" rx="8" fill="#fff" stroke="#CBD5E1"/>
+<text x="26" y="449.0" font-size="13" fill="#94A3B8" font-weight="400" text-anchor="start">Dhaka ▾</text>
+<text x="16" y="488" font-size="12" fill="#0F172A" font-weight="600" text-anchor="start">Contact phone</text>
+<rect x="16" y="494" width="328" height="40" rx="8" fill="#fff" stroke="#CBD5E1"/>
+<text x="26" y="519.0" font-size="13" fill="#94A3B8" font-weight="400" text-anchor="start">01XXXXXXXXX</text>
+<text x="16" y="560" font-size="12" fill="#1D4ED8" font-weight="400" text-anchor="start">Only donors you accept will see your phone.</text>
+<rect x="16" y="568" width="328" height="44" rx="10" fill="#B91C1C" stroke="#B91C1C"/>
+<text x="180.0" y="595" font-size="14" fill="#fff" font-weight="600" text-anchor="middle">Post request</text>
+
+</svg>

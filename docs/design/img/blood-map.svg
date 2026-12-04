@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="640" viewBox="0 0 360 640" font-family="Inter, system-ui, sans-serif">
+<rect width="360" height="640" fill="#F8FAFC" stroke="#475569" rx="20"/>
+<rect x="0" y="0" width="360" height="56" rx="0" fill="#fff" stroke="#CBD5E1"/>
+<text x="16" y="35" font-size="18" fill="#0F172A" font-weight="700" text-anchor="start">Map</text>
+<rect x="16" y="72" width="70" height="30" rx="15" fill="#CCFBF1" stroke="#0F766E"/>
+<text x="51.0" y="92" font-size="12" fill="#0F766E" font-weight="600" text-anchor="middle">Requests</text>
+<rect x="92" y="72" width="56" height="30" rx="15" fill="#fff" stroke="#CBD5E1"/>
+<text x="120.0" y="92" font-size="12" fill="#475569" font-weight="600" text-anchor="middle">Donors</text>
+<rect x="154" y="72" width="63" height="30" rx="15" fill="#fff" stroke="#CBD5E1"/>
+<text x="185.5" y="92" font-size="12" fill="#475569" font-weight="600" text-anchor="middle">Reports</text>
+<rect x="0" y="112" width="360" height="420" rx="0" fill="#E5EFE9" stroke="#CBD5E1"/>
+<circle cx="90" cy="232" r="34" fill="#B91C1C" opacity="0.15" stroke="#B91C1C" stroke-dasharray="3 3"/>
+<circle cx="90" cy="232" r="7" fill="#B91C1C"/>
+<circle cx="220" cy="312" r="34" fill="#B45309" opacity="0.15" stroke="#B45309" stroke-dasharray="3 3"/>
+<circle cx="220" cy="312" r="7" fill="#B45309"/>
+<circle cx="150" cy="412" r="34" fill="#0F766E" opacity="0.15" stroke="#0F766E" stroke-dasharray="3 3"/>
+<circle cx="150" cy="412" r="7" fill="#0F766E"/>
+<circle cx="270" cy="202" r="34" fill="#1D4ED8" opacity="0.15" stroke="#1D4ED8" stroke-dasharray="3 3"/>
+<circle cx="270" cy="202" r="7" fill="#1D4ED8"/>
+<text x="352" y="524" font-size="10" fill="#475569" font-weight="400" text-anchor="end">© OpenStreetMap</text>
+<rect x="0" y="412" width="360" height="1000" rx="16" fill="#fff" stroke="#CBD5E1"/>
+<rect x="160.0" y="420" width="40" height="4" rx="2" fill="#CBD5E1"/>
+<rect x="16" y="436" width="328" height="84" rx="10" fill="#fff" stroke="#CBD5E1"/>
+<rect x="28" y="448" width="77.0" height="20" rx="6" fill="#FEE2E2" stroke="#FEE2E2"/>
+<text x="66.5" y="462" font-size="11" fill="#B91C1C" font-weight="700" text-anchor="middle">⚠ Critical</text>
+<text x="28" y="488" font-size="14" fill="#0F172A" font-weight="600" text-anchor="start">O+ · Dhaka Medical</text>
+<text x="28" y="508" font-size="12" fill="#475569" font-weight="400" text-anchor="start">~1 km area · expires when closed</text>
+<text x="16" y="543" font-size="11" fill="#7C3AED" font-style="italic">Circles = approximate area, never an exact pin. Legend in</text>
+<text x="16" y="559" font-size="11" fill="#7C3AED" font-style="italic">ⓘ.</text>
+<rect x="0" y="584" width="360" height="56" fill="#fff" stroke="#CBD5E1"/><circle cx="36.0" cy="604" r="8" fill="none" stroke="#475569" stroke-width="2"/><text x="36.0" y="628" font-size="11" fill="#475569" font-weight="600" text-anchor="middle">Home</text><circle cx="108.0" cy="604" r="8" fill="none" stroke="#475569" stroke-width="2"/><text x="108.0" y="628" font-size="11" fill="#475569" font-weight="600" text-anchor="middle">Blood</text><circle cx="180.0" cy="604" r="8" fill="none" stroke="#0F766E" stroke-width="2"/><text x="180.0" y="628" font-size="11" fill="#0F766E" font-weight="600" text-anchor="middle">Map</text><circle cx="252.0" cy="604" r="8" fill="none" stroke="#475569" stroke-width="2"/><text x="252.0" y="628" font-size="11" fill="#475569" font-weight="600" text-anchor="middle">Chat</text><circle cx="324.0" cy="604" r="8" fill="none" stroke="#475569" stroke-width="2"/><text x="324.0" y="628" font-size="11" fill="#475569" font-weight="600" text-anchor="middle">Me</text>
+</svg>

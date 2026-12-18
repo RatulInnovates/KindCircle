@@ -16,7 +16,7 @@ Team: Bahar (lead/DevOps), Sumaiya (frontend A), Urbashi (frontend B), Ratul (ba
    ```
    project = KC AND sprint = "<name>"
    ```
-   Fall back to `jira-backlog.csv` (the Parent column equals the phase number).
+   Fall back to `jira-backlog.csv` (the Parent column is the phase/epic number) and the sprint calendar in `docs/STATUS.md`, which says which epics each sprint covers.
 2. Create `docs/sprints/sprint-NN.md` with the same structure as `docs/sprints/sprint-01.md`:
    - Header: Jira sprint id, epic, dates, goal, model
    - "Who does what" table: member, story, branch `feature/KC-<n>-<slug>`, deliverable files

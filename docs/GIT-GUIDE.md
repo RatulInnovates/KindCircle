@@ -123,7 +123,7 @@ Sumaiya and Urbashi both work inside `frontend/`. Keep to your own feature folde
 
 - **Opus** is for planning and design: SRS, wireframes, ER/API design, and tricky logic such as the points ledger.
 - **Sonnet** is for writing code, tests and config.
-- Open Claude Code in the repo folder. It reads `CLAUDE.md` automatically and knows the project. Say, for example, *"I'm Sumaiya, do my part of Sprint 2 (KC-17)"*.
+- Open Claude Code in the repo folder. It reads `CLAUDE.md` automatically and knows the project. Say, for example, *"I'm Sumaiya, do my part of Sprint 1 (KC-17)"*.
 - You own what it writes. Read every change before you commit, and be able to explain it at the demo.
 
 ---

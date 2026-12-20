@@ -16,7 +16,7 @@ Team: Bahar (lead/DevOps), Sumaiya (frontend A), Urbashi (frontend B), Ratul (ba
    ```
    project = KC AND sprint = "<name>"
    ```
-   Fall back to `jira-backlog.csv` (the Parent column equals the phase number).
+   Fall back to `jira-backlog.csv` (the Parent column is the phase/epic number) and the sprint calendar in `docs/STATUS.md`, which says which epics each sprint covers.
 2. Create `docs/sprints/sprint-NN.md` with the same structure as `docs/sprints/sprint-01.md`:
    - Header: Jira sprint id, epic, dates, goal, model
    - "Who does what" table: member, story, branch `feature/KC-<n>-<slug>`, deliverable files
@@ -27,7 +27,8 @@ Team: Bahar (lead/DevOps), Sumaiya (frontend A), Urbashi (frontend B), Ratul (ba
    Every member gets work. If the backlog leaves someone idle, give them review, tests or docs for that sprint and say so.
 3. With the user's OK, in Jira: close the previous sprint (move unfinished stories forward), start this one, and adjust dates if it is running late.
 4. Update `docs/STATUS.md`: snapshot, calendar row (state and sprint file), and a session-log line.
-5. Commit on a branch `sprint/NN-plan` with the message `KC-<epic>: sprint NN plan`, push it and open a PR. Don't push to `main` directly.
+5. **Build everyone's part.** "Build sprint N" means Claude writes every member's deliverables, not just one person's. Put them all on a branch `sprint/NN-handoff` with each file at its real path, then commit and push it. That branch is never merged. In each member's section of the sprint file, the git commands copy only that member's files with `git checkout origin/sprint/NN-handoff -- <files>` and commit them from the member's own account (`docs/GIT-GUIDE.md` section G). Keep names consistent across layers (API contract ↔ migrations ↔ UI).
+6. Commit on a branch `sprint/NN-plan` with the message `KC-<epic>: sprint NN plan`, push it and open a PR. Don't push to `main` directly.
 
 ## When a member asks Claude to do their part
 

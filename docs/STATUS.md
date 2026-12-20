@@ -52,6 +52,7 @@ Sprint 2 is heavy (11 stories, including the whole social module), so plan it ca
 - GitHub: https://github.com/RatulInnovates/KindCircle (public, owner: Ratul)
 
 ## Session log
+- **2026-12-20**: Claude drafted KC-17 to KC-21 (React and FastAPI scaffolds, first Alembic migration and seeds, Docker Compose, CI) on `sprint/01-handoff`; CI is green there. KC-13 and KC-14 drafts were already there. Nothing of these is on `main` yet: each owner copies and commits their own files (sprint-01.md).
 - **2026-12-18**: Checked the repo and Jira. Found the sprint re-plan (10 → 6 sprints) and updated STATUS.md, sprint-01.md (new scope KC-17…21, current state, definition of done), plan.md and GIT-GUIDE. Nothing built yet for KC-12 to KC-14 and KC-17 to KC-21.
 - **2026-12-01**: Built Sprint 1 for everyone on `sprint/01-handoff`: SRS, design tokens, 7 social and 7 blood/map/dashboard wireframes (SVG), OpenAPI 3.1 contract (50 paths, validated) and ER diagram (27 tables, enums match the contract). Added the handoff flow to sprint-01.md, GIT-GUIDE section G and CLAUDE.md.
 - **2026-12-01**: Extended Sprint 1 to Dec 3 and shifted Sprints 2–10 by 5 days in Jira, so the project now ends Jan 17.

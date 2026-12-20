@@ -13,3 +13,14 @@ United International University · CSE 3422 Software Engineering Lab.
 **Team:** Bahar Shahriyar (lead/DevOps) · Sumaiya Sadika (frontend) · Urbashi Biswas (frontend) · Safyal Muznabin Ratul (backend) · Sadek Hossain Rifat (database)
 
 Branching: `feature/KC-<n>-<slug>` → PR → review → `main`. Commit messages start with the Jira key.
+
+## Run it locally
+
+```bash
+cp .env.example .env        # then change the passwords
+docker compose up --build   # MySQL + API on http://localhost:8000/health
+
+cd frontend
+cp .env.example .env
+npm install && npm run dev  # http://localhost:5173
+```

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="760" viewBox="0 0 360 760" font-family="Inter, system-ui, sans-serif">
+<rect width="360" height="760" fill="#F8FAFC" stroke="#475569" rx="20"/>
+<rect x="0" y="0" width="360" height="56" rx="0" fill="#fff" stroke="#CBD5E1"/>
+<text x="16" y="35" font-size="18" fill="#0F172A" font-weight="700" text-anchor="start">KindCircle</text>
+<rect x="16" y="72" width="328" height="80" rx="10" fill="#fff" stroke="#CBD5E1"/>
+<circle cx="44" cy="100" r="16" fill="#E2E8F0"/>
+<text x="70" y="98" font-size="14" fill="#0F172A" font-weight="600" text-anchor="start">Rahim Uddin</text>
+<text x="70" y="118" font-size="12" fill="#475569" font-weight="400" text-anchor="start">5 h ago</text>
+<text x="70" y="138" font-size="12" fill="#475569" font-weight="400" text-anchor="start">…</text>
+<rect x="0" y="56" width="360" height="194" fill="#0F172A" opacity="0.45"/>
+<rect x="0" y="250" width="360" height="1000" rx="16" fill="#fff" stroke="#CBD5E1"/>
+<rect x="160.0" y="258" width="40" height="4" rx="2" fill="#CBD5E1"/>
+<text x="16" y="292" font-size="18" fill="#0F172A" font-weight="700" text-anchor="start">Report this post</text>
+<text x="16" y="318" font-size="13" fill="#475569" font-weight="400" text-anchor="start">Why are you reporting it?</text>
+<circle cx="26" cy="338" r="8" fill="#fff" stroke="#0F766E" stroke-width="2"/>
+<text x="44" y="343" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">Spam</text>
+<circle cx="26" cy="372" r="8" fill="#fff" stroke="#0F766E" stroke-width="2"/>
+<text x="44" y="377" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">Harassment</text>
+<circle cx="26" cy="406" r="8" fill="#0F766E" stroke="#0F766E" stroke-width="2"/>
+<text x="44" y="411" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">Misinformation</text>
+<circle cx="26" cy="440" r="8" fill="#fff" stroke="#0F766E" stroke-width="2"/>
+<text x="44" y="445" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">Violence</text>
+<circle cx="26" cy="474" r="8" fill="#fff" stroke="#0F766E" stroke-width="2"/>
+<text x="44" y="479" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">Something else</text>
+<text x="16" y="508" font-size="12" fill="#0F172A" font-weight="600" text-anchor="start">Details (optional)</text>
+<rect x="16" y="514" width="328" height="56" rx="8" fill="#fff" stroke="#CBD5E1"/>
+<rect x="16.0" y="582" width="160.0" height="44" rx="10" fill="#fff" stroke="#0F766E"/>
+<text x="96.0" y="609" font-size="14" fill="#0F766E" font-weight="600" text-anchor="middle">Cancel</text>
+<rect x="184.0" y="582" width="160.0" height="44" rx="10" fill="#B91C1C" stroke="#B91C1C"/>
+<text x="264.0" y="609" font-size="14" fill="#fff" font-weight="600" text-anchor="middle">Send report</text>
+<text x="16" y="647" font-size="11" fill="#7C3AED" font-style="italic">After: toast &quot;Thanks, a moderator will review this.&quot;</text>
+<rect x="0" y="704" width="360" height="56" fill="#fff" stroke="#CBD5E1"/><circle cx="36.0" cy="724" r="8" fill="none" stroke="#0F766E" stroke-width="2"/><text x="36.0" y="748" font-size="11" fill="#0F766E" font-weight="600" text-anchor="middle">Home</text><circle cx="108.0" cy="724" r="8" fill="none" stroke="#475569" stroke-width="2"/><text x="108.0" y="748" font-size="11" fill="#475569" font-weight="600" text-anchor="middle">Blood</text><circle cx="180.0" cy="724" r="8" fill="none" stroke="#475569" stroke-width="2"/><text x="180.0" y="748" font-size="11" fill="#475569" font-weight="600" text-anchor="middle">Map</text><circle cx="252.0" cy="724" r="8" fill="none" stroke="#475569" stroke-width="2"/><text x="252.0" y="748" font-size="11" fill="#475569" font-weight="600" text-anchor="middle">Chat</text><circle cx="324.0" cy="724" r="8" fill="none" stroke="#475569" stroke-width="2"/><text x="324.0" y="748" font-size="11" fill="#475569" font-weight="600" text-anchor="middle">Me</text>
+</svg>

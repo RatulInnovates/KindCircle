@@ -188,7 +188,9 @@ Reviewers: Bahar and Ratul.
 ```bash
 git checkout main && git pull origin main
 git checkout -b feature/KC-17-react-scaffold
-# build the files above, then:
+git fetch origin sprint/01-handoff
+git checkout origin/sprint/01-handoff -- frontend
+# run it, read it, change what you want, then:
 git add frontend/
 git commit -m "KC-17: scaffold React + Vite app with routing, layout and API client"
 git push -u origin feature/KC-17-react-scaffold
@@ -208,7 +210,9 @@ git push -u origin feature/KC-17-react-scaffold
 ```bash
 git checkout main && git pull origin main
 git checkout -b feature/KC-18-fastapi-scaffold
-# build the files above, then:
+git fetch origin sprint/01-handoff
+git checkout origin/sprint/01-handoff -- backend ':!backend/Dockerfile'
+# run it, read it, change what you want, then:
 git add backend/
 git commit -m "KC-18: scaffold FastAPI app with config and error handling"
 git push -u origin feature/KC-18-fastapi-scaffold
@@ -226,7 +230,9 @@ git push -u origin feature/KC-18-fastapi-scaffold
 ```bash
 git checkout main && git pull origin main
 git checkout -b feature/KC-19-mysql-schema-v1
-# build the files above, then:
+git fetch origin sprint/01-handoff
+git checkout origin/sprint/01-handoff -- db/alembic.ini db/migrations db/seeds db/README.md
+# run it, read it, change what you want, then:
 git add db/
 git commit -m "KC-19: add Alembic setup, first migration and seeds"
 git push -u origin feature/KC-19-mysql-schema-v1
@@ -249,17 +255,22 @@ git push -u origin feature/KC-19-mysql-schema-v1
 ```bash
 git checkout main && git pull origin main
 git checkout -b feature/KC-20-docker-compose
-git add docker-compose.yml backend/Dockerfile README.md
+git fetch origin sprint/01-handoff
+git checkout origin/sprint/01-handoff -- docker-compose.yml .dockerignore .env.example backend/Dockerfile README.md
+git add docker-compose.yml .dockerignore .env.example backend/Dockerfile README.md
 git commit -m "KC-20: add Docker Compose for local MySQL and API"
 git push -u origin feature/KC-20-docker-compose
 # then, from main again:
-git checkout main && git checkout -b feature/KC-21-ci-actions
+git checkout main && git pull origin main && git checkout -b feature/KC-21-ci-actions
+git checkout origin/sprint/01-handoff -- .github/workflows/ci.yml
 git add .github/workflows/ci.yml
 git commit -m "KC-21: add CI for lint, tests and build"
 git push -u origin feature/KC-21-ci-actions
 ```
 
-These five stories need code that doesn't exist yet. Each person writes theirs (with or without Claude, see GIT-GUIDE section E) and must be able to explain it.
+**Code drafts (added 2026-12-20).** Claude wrote the KC-17 to KC-21 code too, and it's on `sprint/01-handoff`. CI passed there with all five together (lint, tests, build, migrations on MySQL 8, `docker compose up`). Run your part, read it and be ready to explain it.
+
+**Merge in this order:** KC-18, then KC-19 and KC-17, then KC-20, and KC-21 last (its jobs need all the others).
 
 ---
 

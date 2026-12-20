@@ -43,7 +43,7 @@ postman/    collection + environments
 
 ## 4. Phases (slide 13) → Jira epics
 
-Order is fixed by dependency: foundation → social → humanitarian → health → hardening. One phase = one 5-day sprint (dates and live state are in [docs/STATUS.md](docs/STATUS.md)). Each sprint's per-member breakdown, with git commands, is in `docs/sprints/sprint-NN.md`. How to push work: [docs/GIT-GUIDE.md](docs/GIT-GUIDE.md).
+Order is fixed by dependency: foundation → social → humanitarian → health → hardening. The ten phases are Jira epics. Since 2026-12-18 they are delivered in **6 sprints of about 6 days** that each cover one or two phases (see the table in [docs/STATUS.md](docs/STATUS.md), which also has the dates and live state). Each sprint's per-member breakdown, with git commands, is in `docs/sprints/sprint-NN.md`. How to push work: [docs/GIT-GUIDE.md](docs/GIT-GUIDE.md).
 
 | Phase / Epic | Goal | Done when |
 |--------------|------|-----------|
@@ -69,7 +69,7 @@ Order is fixed by dependency: foundation → social → humanitarian → health 
 
 1. Create a Jira project (Scrum, key `KC`), invite all five members.
 2. Import `jira-backlog.csv` (Jira → Settings → System → External System Import → CSV). Map `Parent` to the epic relation and `Assignee` by name or email.
-3. Create one sprint per phase; board columns: To Do → In Progress → In Review → Done.
+3. Create the sprints (each covers one or two phases); board columns: To Do → In Progress → In Review → Done.
 4. Labels `model-opus` / `model-sonnet` mark which model drafted the work (section 7).
 
 ## 7. AI workflow
@@ -91,5 +91,4 @@ Order is fixed by dependency: foundation → social → humanitarian → health 
 ## 9. Open decisions for the team
 
 - Free MySQL provider (TiDB Cloud Serverless or Aiven free tier; verify current limits before choosing).
-- Final deadline and sprint length.
 - Whether to keep the email/push notifications from slide 5 or defer them.

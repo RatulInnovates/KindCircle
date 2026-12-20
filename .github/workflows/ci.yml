@@ -1,0 +1,73 @@
+name: CI
+on:
+  pull_request:
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_DATABASE: kindcircle
+          MYSQL_ROOT_PASSWORD: ci-only
+        ports: ["3306:3306"]
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -pci-only" --health-interval=5s --health-retries=30
+    env:
+      DATABASE_URL: mysql+pymysql://root:ci-only@127.0.0.1:3306/kindcircle
+      SEED_PASSWORD: ci-only-password
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r backend/requirements.txt
+      - run: ruff check backend db
+      - run: pytest
+        working-directory: backend
+      - name: Migrate, seed twice, roll back, migrate again
+        run: |
+          alembic -c db/alembic.ini upgrade head
+          python db/seeds/seed.py
+          python db/seeds/seed.py
+          alembic -c db/alembic.ini downgrade base
+          alembic -c db/alembic.ini upgrade head
+      - name: API tests again, on the migrated MySQL
+        run: TEST_DATABASE_URL="$DATABASE_URL" pytest
+        working-directory: backend
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+
+  compose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start MySQL and the API, then check /health
+        run: |
+          cp .env.example .env
+          docker compose up -d --build
+          curl --retry 30 --retry-delay 2 --retry-all-errors -fsS http://localhost:8000/health | tee health.json
+          grep -q '"db":"ok"' health.json
+      - name: Seed, then run the Postman collection
+        run: |
+          docker compose exec -T -e SEED_PASSWORD=ci-only-password api python ../db/seeds/seed.py
+          npx --yes newman@6 run postman/kindcircle-auth.postman_collection.json -e postman/local.postman_environment.json
+      - if: failure()
+        run: docker compose logs

@@ -2,22 +2,19 @@
 
 This is the living summary, carried between Claude sessions. **Update it at the end of every session.** The newest entries go at the top of the log.
 
-## Snapshot (as of 2026-12-18)
+## Snapshot (as of 2026-12-20)
 
-- **Current sprint:** Sprint 1 (Jira sprint id 2), **Dec 15 → Dec 20**, covering KC-11…21. Done in Jira: KC-11, KC-15, KC-16. KC-12, 13, 14 and 17…21 are To Do.
-- **Re-plan:** on 2026-12-18 the sprint plan went from 10 sprints to 6 (the epics are unchanged; each sprint now groups two). The final sprint still ends **Jan 17, 2027**, with no slack.
-- **Repo vs Jira:** KC-16 is Done in Jira but `db/er-diagram.md` isn't on `main`. The SRS was merged as `srs.md` in the repo root and must move to `docs/srs.md`. KC-13 and KC-14 haven't started in the repo. Details are in sprint-01.md.
-- **Access:** only `bhr007` (Bahar) can push. Sumaiya's invite is pending, and Urbashi and Sadek haven't been invited.
-- **Drafts:** the Sprint 1 design deliverables are on the `sprint/01-handoff` branch (never merged). PR #2 is its open PR and should be closed.
-- **Code:** none yet. KC-17…21 build the skeleton.
-- **Next:** finish Sprint 1, then close it in Jira (move unfinished stories forward), start Sprint 2 and generate `docs/sprints/sprint-02.md`.
+- **Sprint 1** (Jira id 2) is still active: 7 stories were open at the last check (KC-13, 14, 17…21). Its code and design drafts are on `sprint/01-handoff`; the code is **not on `main` yet**.
+- **Sprint 2** (Jira id 4) is planned, not started in Jira. Drafts for all 11 stories are on `sprint/02-handoff` (PR #8, never merged; CI green). Steps: [sprint-02.md](sprints/sprint-02.md).
+- **Next:** members merge their Sprint 1 files, then Sprint 2 in the order given in sprint-02.md. Close Sprint 1 and start Sprint 2 in Jira when the team lead says so.
+- **Access:** check that all four teammates are collaborators on the repo before they try to push.
 
 ## Sprint calendar (6 sprints, 09:00 +06)
 
 | Sprint | Jira id | Epics | Stories | Dates | State | Sprint file |
 |---|---|---|---|---|---|---|
 | 1 Requirements, Foundation, API & Database | 2 | KC-1, KC-2 | KC-11…21 | Dec 15 → Dec 20 | active | [sprint-01.md](sprints/sprint-01.md) |
-| 2 Identity, Profiles & Social Networking | 4 | KC-3, KC-4 | KC-22…32 | Dec 20 → Dec 26 | future | – |
+| 2 Identity, Profiles & Social Networking | 4 | KC-3, KC-4 | KC-22…32 | Dec 20 → Dec 26 | planned | [sprint-02.md](sprints/sprint-02.md) |
 | 3 Messaging, Notifications & Blood Coordination | 6 | KC-5, KC-6 | KC-33…41 | Dec 26 → Jan 1 | future | – |
 | 4 Verification, Impact Ledger & Health Intelligence | 8 | KC-7, KC-8 | KC-42…49 | Jan 1 → Jan 7 | future | – |
 | 5 Campaigns & Community Reports | 10 | KC-9 | KC-50…53 | Jan 7 → Jan 12 | future | – |
@@ -52,6 +49,7 @@ Sprint 2 is heavy (11 stories, including the whole social module), so plan it ca
 - GitHub: https://github.com/RatulInnovates/KindCircle (public, owner: Ratul)
 
 ## Session log
+- **2026-12-20**: Built Sprint 2 (KC-22…32) for everyone on `sprint/02-handoff`: auth and roles, profiles, social API, uploads, React screens, Postman and CI steps. Checked: 11 API tests (SQLite and MySQL), a browser run of the main flow on SQLite, Postman, and each merge step. Jira not changed.
 - **2026-12-20**: Claude drafted KC-17 to KC-21 (React and FastAPI scaffolds, first Alembic migration and seeds, Docker Compose, CI) on `sprint/01-handoff`; CI is green there. KC-13 and KC-14 drafts were already there. Nothing of these is on `main` yet: each owner copies and commits their own files (sprint-01.md).
 - **2026-12-18**: Checked the repo and Jira. Found the sprint re-plan (10 → 6 sprints) and updated STATUS.md, sprint-01.md (new scope KC-17…21, current state, definition of done), plan.md and GIT-GUIDE. Nothing built yet for KC-12 to KC-14 and KC-17 to KC-21.
 - **2026-12-01**: Built Sprint 1 for everyone on `sprint/01-handoff`: SRS, design tokens, 7 social and 7 blood/map/dashboard wireframes (SVG), OpenAPI 3.1 contract (50 paths, validated) and ER diagram (27 tables, enums match the contract). Added the handoff flow to sprint-01.md, GIT-GUIDE section G and CLAUDE.md.

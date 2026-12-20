@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="640" viewBox="0 0 360 640" font-family="Inter, system-ui, sans-serif">
+<rect width="360" height="640" fill="#F8FAFC" stroke="#475569" rx="20"/>
+<rect x="0" y="0" width="360" height="56" rx="0" fill="#fff" stroke="#CBD5E1"/>
+<text x="16" y="34" font-size="20" fill="#0F172A" font-weight="400" text-anchor="start">←</text>
+<text x="44" y="35" font-size="18" fill="#0F172A" font-weight="700" text-anchor="start">Profile</text>
+<circle cx="180.0" cy="112" r="40" fill="#E2E8F0"/>
+<text x="180.0" y="164" font-size="20" fill="#0F172A" font-weight="700" text-anchor="middle">Ayesha Rahman</text>
+<text x="180.0" y="186" font-size="12" fill="#475569" font-weight="400" text-anchor="middle">Dhaka · Member since Nov 2026</text>
+<rect x="100.0" y="200" width="64.0" height="20" rx="6" fill="#FEE2E2" stroke="#FEE2E2"/>
+<text x="132.0" y="214" font-size="11" fill="#B91C1C" font-weight="700" text-anchor="middle">Donor O+</text>
+<rect x="184.0" y="200" width="70.5" height="20" rx="6" fill="#CCFBF1" stroke="#CCFBF1"/>
+<text x="219.25" y="214" font-size="11" fill="#0F766E" font-weight="700" text-anchor="middle">Requester</text>
+<rect x="16.0" y="232" width="160.0" height="64" rx="10" fill="#fff" stroke="#CBD5E1"/>
+<text x="28.0" y="264" font-size="22" fill="#0F172A" font-weight="800" text-anchor="start">340</text>
+<text x="28.0" y="284" font-size="11" fill="#475569" font-weight="400" text-anchor="start">Impact points</text>
+<rect x="184.0" y="232" width="160.0" height="64" rx="10" fill="#fff" stroke="#CBD5E1"/>
+<text x="196.0" y="264" font-size="22" fill="#0F172A" font-weight="800" text-anchor="start">4</text>
+<text x="196.0" y="284" font-size="11" fill="#475569" font-weight="400" text-anchor="start">Verified activities</text>
+<rect x="16.0" y="308" width="160.0" height="44" rx="10" fill="#fff" stroke="#0F766E"/>
+<text x="96.0" y="335" font-size="14" fill="#0F766E" font-weight="600" text-anchor="middle">Edit profile</text>
+<rect x="184.0" y="308" width="160.0" height="44" rx="10" fill="#0F766E" stroke="#0F766E"/>
+<text x="264.0" y="335" font-size="14" fill="#fff" font-weight="600" text-anchor="middle">Message</text>
+<rect x="16" y="360" width="49" height="30" rx="15" fill="#CCFBF1" stroke="#0F766E"/>
+<text x="40.5" y="380" font-size="12" fill="#0F766E" font-weight="600" text-anchor="middle">Posts</text>
+<rect x="71" y="360" width="56" height="30" rx="15" fill="#fff" stroke="#CBD5E1"/>
+<text x="99.0" y="380" font-size="12" fill="#475569" font-weight="600" text-anchor="middle">Impact</text>
+<rect x="133" y="360" width="49" height="30" rx="15" fill="#fff" stroke="#CBD5E1"/>
+<text x="157.5" y="380" font-size="12" fill="#475569" font-weight="600" text-anchor="middle">About</text>
+<rect x="16" y="400" width="328" height="60" rx="10" fill="#fff" stroke="#CBD5E1"/>
+<text x="28" y="426" font-size="14" fill="#0F172A" font-weight="600" text-anchor="start">Our team cleaned the drains…</text>
+<text x="28" y="446" font-size="12" fill="#475569" font-weight="400" text-anchor="start">2 h ago · ▲ 24 · 💬 6</text>
+<text x="16" y="483" font-size="11" fill="#7C3AED" font-style="italic">Own profile: Edit + donor availability toggle. Other user:</text>
+<text x="16" y="499" font-size="11" fill="#7C3AED" font-style="italic">Message + Report.</text>
+<rect x="0" y="584" width="360" height="56" fill="#fff" stroke="#CBD5E1"/><circle cx="36.0" cy="604" r="8" fill="none" stroke="#475569" stroke-width="2"/><text x="36.0" y="628" font-size="11" fill="#475569" font-weight="600" text-anchor="middle">Home</text><circle cx="108.0" cy="604" r="8" fill="none" stroke="#475569" stroke-width="2"/><text x="108.0" y="628" font-size="11" fill="#475569" font-weight="600" text-anchor="middle">Blood</text><circle cx="180.0" cy="604" r="8" fill="none" stroke="#475569" stroke-width="2"/><text x="180.0" y="628" font-size="11" fill="#475569" font-weight="600" text-anchor="middle">Map</text><circle cx="252.0" cy="604" r="8" fill="none" stroke="#475569" stroke-width="2"/><text x="252.0" y="628" font-size="11" fill="#475569" font-weight="600" text-anchor="middle">Chat</text><circle cx="324.0" cy="604" r="8" fill="none" stroke="#0F766E" stroke-width="2"/><text x="324.0" y="628" font-size="11" fill="#0F766E" font-weight="600" text-anchor="middle">Me</text>
+</svg>

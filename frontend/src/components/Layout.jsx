@@ -23,7 +23,8 @@ export default function Layout() {
         <footer className="footer">
           <p className="footer-links">
             <Link to="/about">About</Link> · <Link to="/faq">FAQ</Link> ·{' '}
-            <Link to="/blood/guide">Blood guide</Link> · <Link to="/health">Health tips</Link>
+            <Link to="/blood/guide">Blood guide</Link> · <Link to="/health">Health tips</Link> · <Link to="/donate">Become a donor</Link> ·{' '}
+            <Link to="/impact">Our impact</Link> · <Link to="/privacy">Privacy</Link>
           </p>
           KindCircle · a student project by Bahar, Sumaiya, Urbashi, Ratul and Sadek · UIU CSE 3422
         </footer>

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 
 import { api } from '../../api/client.js'
+import '../info/info.css'
 import './blood.css'
 import { GROUPS, UrgencyBadge, timeLeft } from './shared.jsx'
 
@@ -59,7 +60,12 @@ export default function BloodListPage() {
           ⚠ {error}
         </p>
       )}
-      {!data && !error && <p role="status">Loading requests…</p>}
+      {!data && !error && (
+        <div role="status" aria-label="Loading requests" className="stack">
+          <div className="skeleton" />
+          <div className="skeleton" />
+        </div>
+      )}
       {data?.items.length === 0 && (
         <p className="card">No open requests match. That is good news.</p>
       )}

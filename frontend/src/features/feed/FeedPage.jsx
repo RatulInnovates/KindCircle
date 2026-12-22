@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
 
 import { api } from '../../api/client.js'
 import { useAuth } from '../auth/AuthContext.jsx'
+import Landing from '../home/Landing.jsx'
 import Composer from './Composer.jsx'
 import PostCard from './PostCard.jsx'
 
@@ -42,18 +42,14 @@ export default function FeedPage() {
 
   return (
     <div className="stack">
-      <h1>KindCircle</h1>
+      {user ? <h1>KindCircle</h1> : !loading && <Landing />}
       {user ? (
         <Composer
           onPosted={(post) =>
             setFeed((old) => ({ ...old, items: [post, ...old.items], total: old.total + 1 }))
           }
         />
-      ) : (
-        <p className="card">
-          <Link to="/login">Log in</Link> to join the conversation.
-        </p>
-      )}
+      ) : null}
       {feed.items.map((post) => (
         <PostCard key={post.id} post={post} onDeleted={remove} />
       ))}

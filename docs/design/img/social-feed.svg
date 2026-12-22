@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="698" viewBox="0 0 360 698" font-family="Inter, system-ui, sans-serif">
+<rect width="360" height="698" fill="#F8FAFC" stroke="#475569" rx="20"/>
+<rect x="0" y="0" width="360" height="56" rx="0" fill="#fff" stroke="#CBD5E1"/>
+<text x="16" y="35" font-size="18" fill="#0F172A" font-weight="700" text-anchor="start">KindCircle</text>
+<rect x="16" y="72" width="328" height="84" rx="10" fill="#fff" stroke="#CBD5E1"/>
+<rect x="28" y="84" width="64.0" height="20" rx="6" fill="#FEE2E2" stroke="#FEE2E2"/>
+<text x="60.0" y="98" font-size="11" fill="#B91C1C" font-weight="700" text-anchor="middle">Critical</text>
+<text x="28" y="124" font-size="14" fill="#0F172A" font-weight="600" text-anchor="start">⚠ 2 urgent blood requests near you</text>
+<text x="28" y="144" font-size="12" fill="#475569" font-weight="400" text-anchor="start">O+ at Dhaka Medical · needed in 4 h</text>
+<rect x="16" y="166" width="328" height="48" rx="10" fill="#fff" stroke="#CBD5E1"/>
+<circle cx="42" cy="190" r="14" fill="#E2E8F0"/>
+<text x="66" y="195" font-size="13" fill="#94A3B8" font-weight="400" text-anchor="start">Share something with the community…</text>
+<rect x="16" y="224" width="328" height="242" rx="10" fill="#fff" stroke="#CBD5E1"/>
+<circle cx="44" cy="252" r="16" fill="#E2E8F0"/>
+<text x="70" y="250" font-size="14" fill="#0F172A" font-weight="600" text-anchor="start">Ayesha Rahman</text>
+<text x="70" y="270" font-size="12" fill="#475569" font-weight="400" text-anchor="start">2 h ago · Dhaka</text>
+<text x="70" y="290" font-size="12" fill="#475569" font-weight="400" text-anchor="start">Our team cleaned the drains in Mirpur 10 today!</text>
+<rect x="28" y="300" width="304" height="120" rx="6" fill="#E2E8F0" stroke="#E2E8F0"/>
+<text x="180.0" y="364.0" font-size="12" fill="#475569" font-weight="400" text-anchor="middle">image</text>
+<text x="28" y="446" font-size="12" fill="#475569" font-weight="600" text-anchor="start">▲ 24 ▼</text>
+<text x="80" y="446" font-size="12" fill="#475569" font-weight="600" text-anchor="start">💬 6 comments</text>
+<text x="174" y="446" font-size="12" fill="#475569" font-weight="600" text-anchor="start">⋯ Report</text>
+<rect x="16" y="476" width="328" height="114" rx="10" fill="#fff" stroke="#CBD5E1"/>
+<circle cx="44" cy="504" r="16" fill="#E2E8F0"/>
+<text x="70" y="502" font-size="14" fill="#0F172A" font-weight="600" text-anchor="start">Rahim Uddin</text>
+<text x="70" y="522" font-size="12" fill="#475569" font-weight="400" text-anchor="start">5 h ago · Chattogram</text>
+<text x="70" y="542" font-size="12" fill="#475569" font-weight="400" text-anchor="start">Dengue tip: empty standing water every 3 days.</text>
+<text x="28" y="570" font-size="12" fill="#475569" font-weight="600" text-anchor="start">▲ 11 ▼</text>
+<text x="80" y="570" font-size="12" fill="#475569" font-weight="600" text-anchor="start">💬 2 comments</text>
+<text x="174" y="570" font-size="12" fill="#475569" font-weight="600" text-anchor="start">⋯ Report</text>
+<text x="16" y="613" font-size="11" fill="#7C3AED" font-style="italic">Loading: 3 skeleton cards. Empty: &quot;No posts yet. Be the</text>
+<text x="16" y="629" font-size="11" fill="#7C3AED" font-style="italic">first to share.&quot;</text>
+<rect x="0" y="642" width="360" height="56" fill="#fff" stroke="#CBD5E1"/><circle cx="36.0" cy="662" r="8" fill="none" stroke="#0F766E" stroke-width="2"/><text x="36.0" y="686" font-size="11" fill="#0F766E" font-weight="600" text-anchor="middle">Home</text><circle cx="108.0" cy="662" r="8" fill="none" stroke="#475569" stroke-width="2"/><text x="108.0" y="686" font-size="11" fill="#475569" font-weight="600" text-anchor="middle">Blood</text><circle cx="180.0" cy="662" r="8" fill="none" stroke="#475569" stroke-width="2"/><text x="180.0" y="686" font-size="11" fill="#475569" font-weight="600" text-anchor="middle">Map</text><circle cx="252.0" cy="662" r="8" fill="none" stroke="#475569" stroke-width="2"/><text x="252.0" y="686" font-size="11" fill="#475569" font-weight="600" text-anchor="middle">Chat</text><circle cx="324.0" cy="662" r="8" fill="none" stroke="#475569" stroke-width="2"/><text x="324.0" y="686" font-size="11" fill="#475569" font-weight="600" text-anchor="middle">Me</text>
+</svg>

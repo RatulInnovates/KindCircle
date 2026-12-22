@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="640" viewBox="0 0 360 640" font-family="Inter, system-ui, sans-serif">
+<rect width="360" height="640" fill="#F8FAFC" stroke="#475569" rx="20"/>
+<rect x="0" y="0" width="360" height="56" rx="0" fill="#fff" stroke="#CBD5E1"/>
+<text x="16" y="34" font-size="20" fill="#0F172A" font-weight="400" text-anchor="start">←</text>
+<text x="44" y="35" font-size="18" fill="#0F172A" font-weight="700" text-anchor="start">Blood request</text>
+<rect x="16" y="72" width="328" height="104" rx="10" fill="#fff" stroke="#CBD5E1"/>
+<rect x="28" y="84" width="77.0" height="20" rx="6" fill="#FEE2E2" stroke="#FEE2E2"/>
+<text x="66.5" y="98" font-size="11" fill="#B91C1C" font-weight="700" text-anchor="middle">⚠ Critical</text>
+<rect x="111.0" y="84" width="57.5" height="20" rx="6" fill="#CCFBF1" stroke="#CCFBF1"/>
+<text x="139.75" y="98" font-size="11" fill="#0F766E" font-weight="700" text-anchor="middle">Matched</text>
+<text x="28" y="124" font-size="14" fill="#0F172A" font-weight="600" text-anchor="start">O+ · 2 units · Dhaka Medical College Hospital</text>
+<text x="28" y="144" font-size="12" fill="#475569" font-weight="400" text-anchor="start">Dhaka · needed by today 18:00</text>
+<text x="28" y="164" font-size="12" fill="#475569" font-weight="400" text-anchor="start">Posted by A. Rahman · 40 min ago</text>
+<rect x="16" y="186" width="328" height="110" rx="10" fill="#E2E8F0" stroke="#CBD5E1" stroke-dasharray="4 3"/>
+<text x="180.0" y="246.0" font-size="13" fill="#475569" font-weight="600" text-anchor="middle">Mini map · approximate area (~1 km)</text>
+<text x="16" y="321" font-size="15" fill="#0F172A" font-weight="700" text-anchor="start">Status</text>
+<line x1="24" y1="343" x2="24" y2="383" stroke="#0F766E" stroke-width="2"/>
+<circle cx="24" cy="343" r="7" fill="#0F766E" stroke="#0F766E" stroke-width="2"/>
+<text x="42" y="347" font-size="13" fill="#0F172A" font-weight="600" text-anchor="start">Open</text>
+<text x="42" y="363" font-size="11" fill="#475569" font-weight="400" text-anchor="start">Today 14:20 · created</text>
+<line x1="24" y1="383" x2="24" y2="423" stroke="#0F766E" stroke-width="2"/>
+<circle cx="24" cy="383" r="7" fill="#0F766E" stroke="#0F766E" stroke-width="2"/>
+<text x="42" y="387" font-size="13" fill="#0F172A" font-weight="600" text-anchor="start">Matched</text>
+<text x="42" y="403" font-size="11" fill="#475569" font-weight="400" text-anchor="start">Today 14:52 · Karim accepted</text>
+<line x1="24" y1="423" x2="24" y2="463" stroke="#CBD5E1" stroke-width="2"/>
+<circle cx="24" cy="423" r="7" fill="#fff" stroke="#CBD5E1" stroke-width="2"/>
+<text x="42" y="427" font-size="13" fill="#475569" font-weight="600" text-anchor="start">In progress</text>
+<text x="42" y="443" font-size="11" fill="#475569" font-weight="400" text-anchor="start"></text>
+<circle cx="24" cy="463" r="7" fill="#fff" stroke="#CBD5E1" stroke-width="2"/>
+<text x="42" y="467" font-size="13" fill="#475569" font-weight="600" text-anchor="start">Completed</text>
+<text x="42" y="483" font-size="11" fill="#475569" font-weight="400" text-anchor="start"></text>
+<rect x="16.0" y="499" width="160.0" height="44" rx="10" fill="#fff" stroke="#0F766E"/>
+<text x="96.0" y="526" font-size="14" fill="#0F766E" font-weight="600" text-anchor="middle">Cancel request</text>
+<rect x="184.0" y="499" width="160.0" height="44" rx="10" fill="#0F766E" stroke="#0F766E"/>
+<text x="264.0" y="526" font-size="14" fill="#fff" font-weight="600" text-anchor="middle">Mark in progress</text>
+<text x="16" y="564" font-size="11" fill="#7C3AED" font-style="italic">Donor view: &quot;I can donate&quot; button instead. Phone shown</text>
+<text x="16" y="580" font-size="11" fill="#7C3AED" font-style="italic">only after accept.</text>
+
+</svg>

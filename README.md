@@ -34,3 +34,10 @@ cd frontend
 cp .env.example .env
 npm install && npm run dev  # http://localhost:5173
 ```
+
+## Show it on another PC (same Wi-Fi)
+
+1. On the PC that runs the app, start the API (`uvicorn app.main:app --port 8000` in `backend/`) and the website (`npm run dev` in `frontend/`).
+2. Find that PC's address with `ipconfig` (for example `192.168.0.100`).
+3. On the other PC open `http://192.168.0.100:5173`. The website forwards `/api` to the API, so nothing else is needed.
+4. If it does not open, allow port 5173 in Windows Firewall (run once as Administrator: `netsh advfirewall firewall add rule name="KindCircle" dir=in action=allow protocol=TCP localport=5173`).

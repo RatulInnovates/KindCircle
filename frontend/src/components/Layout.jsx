@@ -21,6 +21,10 @@ export default function Layout() {
         </Link>
         <Outlet />
         <footer className="footer">
+          <p className="footer-links">
+            <Link to="/about">About</Link> · <Link to="/faq">FAQ</Link> ·{' '}
+            <Link to="/blood/guide">Blood guide</Link> · <Link to="/health">Health tips</Link>
+          </p>
           KindCircle · a student project by Bahar, Sumaiya, Urbashi, Ratul and Sadek · UIU CSE 3422
         </footer>
       </main>

@@ -1,6 +1,8 @@
 import axios from 'axios'
 
-export const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:8000'
+// In dev the Vite proxy serves /api on the same address, so the site also works from another PC.
+export const API_URL =
+  import.meta.env.VITE_API_URL ?? (import.meta.env.DEV ? '' : 'http://localhost:8000')
 export const api = axios.create({ baseURL: API_URL, timeout: 10000 })
 
 // shortcut: tokens live in localStorage, move the refresh token to an httpOnly cookie before real users

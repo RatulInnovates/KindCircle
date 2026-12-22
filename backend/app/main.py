@@ -1,10 +1,13 @@
-from fastapi import FastAPI
+import importlib
+import pkgutil
+
+from fastapi import APIRouter, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app import modules
 from app.config import settings
 from app.db import database_ok
 from app.errors import register_error_handlers
-from app.modules import admin, auth, blood, campaigns, health, impact, messaging, social
 
 VERSION = "0.1.0"
 
@@ -17,8 +20,13 @@ app.add_middleware(
 )
 register_error_handlers(app)
 
-for module in (auth, social, messaging, blood, impact, health, campaigns, admin):
-    app.include_router(module.router, prefix="/api/v1")
+# Every `router` in any file under app/modules/ is served, so a new file needs no edit here.
+_seen: set[int] = set()
+for info in pkgutil.walk_packages(modules.__path__, "app.modules."):
+    router = getattr(importlib.import_module(info.name), "router", None)
+    if isinstance(router, APIRouter) and id(router) not in _seen:
+        _seen.add(id(router))
+        app.include_router(router, prefix="/api/v1")
 
 
 @app.get("/health", tags=["system"])

@@ -2,19 +2,21 @@
 
 This is the living summary, carried between Claude sessions. **Update it at the end of every session.** The newest entries go at the top of the log.
 
-## Snapshot (as of 2026-12-20)
+## Snapshot (as of 2026-12-22)
 
-- **Sprint 1** (Jira id 2) is still active: 7 stories were open at the last check (KC-13, 14, 17…21). Its code and design drafts are on `sprint/01-handoff`; the code is **not on `main` yet**.
-- **Sprint 2** (Jira id 4) is planned, not started in Jira. Drafts for all 11 stories are on `sprint/02-handoff` (PR #8, never merged; CI green). Steps: [sprint-02.md](sprints/sprint-02.md).
-- **Next:** members merge their Sprint 1 files, then Sprint 2 in the order given in sprint-02.md. Close Sprint 1 and start Sprint 2 in Jira when the team lead says so.
-- **Access:** check that all four teammates are collaborators on the repo before they try to push.
+- **Sprint 1** (Jira id 2): all files are merged into `main` (KC-11 to KC-21). Jira still shows KC-13, 14 and 17 to 21 as To Do, so it needs updating.
+- **Sprint 2** (Jira id 4): all 11 stories (KC-22 to KC-32) are merged. The media file route is added to the API contract (PR #29). Not started or closed in Jira yet.
+- **Tested:** the main flow in a real browser on SQLite, 11 API tests, and the Postman collection. CI runs the API tests on MySQL and Postman on every pull request. Not yet run on Docker and MySQL in a browser.
+- **Handoff branches:** `sprint/01-handoff` (PR #2) and `sprint/02-handoff` (PR #8) are never merged.
+- **Summary for the team:** [progress-summary.md](progress-summary.md)
+- **Next:** update Jira (Done, close Sprint 1, start Sprint 2), then plan Sprint 3.
 
 ## Sprint calendar (6 sprints, 09:00 +06)
 
 | Sprint | Jira id | Epics | Stories | Dates | State | Sprint file |
 |---|---|---|---|---|---|---|
 | 1 Requirements, Foundation, API & Database | 2 | KC-1, KC-2 | KC-11…21 | Dec 15 → Dec 20 | active | [sprint-01.md](sprints/sprint-01.md) |
-| 2 Identity, Profiles & Social Networking | 4 | KC-3, KC-4 | KC-22…32 | Dec 20 → Dec 26 | planned | [sprint-02.md](sprints/sprint-02.md) |
+| 2 Identity, Profiles & Social Networking | 4 | KC-3, KC-4 | KC-22…32 | Dec 20 → Dec 26 | built, merged | [sprint-02.md](sprints/sprint-02.md) |
 | 3 Messaging, Notifications & Blood Coordination | 6 | KC-5, KC-6 | KC-33…41 | Dec 26 → Jan 1 | future | – |
 | 4 Verification, Impact Ledger & Health Intelligence | 8 | KC-7, KC-8 | KC-42…49 | Jan 1 → Jan 7 | future | – |
 | 5 Campaigns & Community Reports | 10 | KC-9 | KC-50…53 | Jan 7 → Jan 12 | future | – |
@@ -49,6 +51,7 @@ Sprint 2 is heavy (11 stories, including the whole social module), so plan it ca
 - GitHub: https://github.com/RatulInnovates/KindCircle (public, owner: Ratul)
 
 ## Session log
+- **2026-12-22**: Sprint 2 stories were pushed by their owners and merged one by one (PRs #18 to #28). Sadek's KC-22 had a conflict in `db/seeds/seed.py`; Ratul resolved it with a merge commit that kept Sadek's commit. Added the media file route to the API contract (PR #29) and wrote `docs/progress-summary.md`.
 - **2026-12-20**: Built Sprint 2 (KC-22…32) for everyone on `sprint/02-handoff`: auth and roles, profiles, social API, uploads, React screens, Postman and CI steps. Checked: 11 API tests (SQLite and MySQL), a browser run of the main flow on SQLite, Postman, and each merge step. Jira not changed.
 - **2026-12-20**: Claude drafted KC-17 to KC-21 (React and FastAPI scaffolds, first Alembic migration and seeds, Docker Compose, CI) on `sprint/01-handoff`; CI is green there. KC-13 and KC-14 drafts were already there. Nothing of these is on `main` yet: each owner copies and commits their own files (sprint-01.md).
 - **2026-12-18**: Checked the repo and Jira. Found the sprint re-plan (10 → 6 sprints) and updated STATUS.md, sprint-01.md (new scope KC-17…21, current state, definition of done), plan.md and GIT-GUIDE. Nothing built yet for KC-12 to KC-14 and KC-17 to KC-21.

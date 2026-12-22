@@ -246,6 +246,28 @@ paths:
                   impact_score: { type: integer }
                   ledger: { $ref: '#/components/schemas/LedgerPage' }
 
+  # ---------------------------------------------------------------- stats
+  /api/v1/stats:
+    get:
+      tags: [stats]
+      summary: Community totals for the landing page
+      description: Public counts only, nothing about any person.
+      operationId: getStats
+      security: []
+      x-roles: [guest]
+      responses:
+        '200':
+          description: Totals
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [members, posts, donors]
+                properties:
+                  members: { type: integer }
+                  posts: { type: integer }
+                  donors: { type: integer }
+
   # ---------------------------------------------------------------- media
   /api/v1/media:
     post:

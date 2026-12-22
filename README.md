@@ -14,6 +14,16 @@ United International University · CSE 3422 Software Engineering Lab.
 
 Branching: `feature/KC-<n>-<slug>` → PR → review → `main`. Commit messages start with the Jira key.
 
+## What is KindCircle?
+KindCircle is a social network for neighbours that also helps with public health. People share news and photos, find blood donors quickly, and see local health alerts on a map. Your exact location is never shown, and your phone number stays hidden unless you choose to share it.
+
+**Working now:** accounts and logins, profiles with blood group and district, a community feed with photos and video, votes, comments, reporting, and a moderator queue.
+**Coming next:** blood requests, chat and notifications, the map and health dashboard, campaigns.
+
+| Phone | Desktop |
+|---|---|
+| ![Home page on a phone](docs/img/home-phone.png) | ![Home page on a desktop](docs/img/home-desktop.png) |
+
 ## Run it locally
 
 ```bash

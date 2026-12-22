@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
 
 import { api } from '../../api/client.js'
 import { useAuth } from '../auth/AuthContext.jsx'
 import './blood.css'
+import RequesterGate from './RequesterGate.jsx'
 
 const GROUPS = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-']
 
@@ -76,10 +76,8 @@ function Results({ filters }) {
 }
 
 export default function DonorListPage() {
-  const { user, setUser, loading } = useAuth()
+  const { user } = useAuth()
   const [filters, setFilters] = useState(null)
-  const [error, setError] = useState('')
-  const allowed = user?.roles.some((role) => role === 'requester' || role === 'admin')
 
   useEffect(() => {
     if (user && !filters) {
@@ -87,75 +85,43 @@ export default function DonorListPage() {
     }
   }, [user, filters])
 
-  async function becomeRequester() {
-    try {
-      const { data } = await api.put('/api/v1/users/me/roles/requester')
-      setUser(data)
-    } catch (failure) {
-      setError(failure.message)
-    }
-  }
-
-  if (loading) return <p role="status">Loading…</p>
-  if (!user) {
-    return (
-      <div className="card stack">
-        <h1>Find donors</h1>
-        <p>Log in to search for blood donors near you.</p>
-        <Link to="/login" state={{ from: '/blood' }}>
-          Log in
-        </Link>
-      </div>
-    )
-  }
-  if (!allowed) {
-    return (
-      <div className="card stack">
-        <h1>Find donors</h1>
-        <p>To search for donors, switch on the requester role. You can turn it off any time.</p>
-        {error && <p className="alert" role="alert">⚠ {error}</p>}
-        <button type="button" onClick={becomeRequester}>
-          Become a requester
-        </button>
-      </div>
-    )
-  }
-
   const set = (change) => setFilters((old) => ({ ...old, ...change }))
   return (
-    <div className="stack">
-      <h1>Find donors</h1>
-      {filters && (
-        <>
-          <div className="chips">
-            <label className="muted">
-              <span className="sr-only">Blood group needed</span>
-              <select value={filters.blood_group} onChange={(e) => set({ blood_group: e.target.value })}>
-                {GROUPS.map((group) => (
-                  <option key={group}>{group}</option>
-                ))}
-              </select>
-            </label>
-            <label>
-              <span className="sr-only">District</span>
-              <input
-                placeholder="District, e.g. Dhaka"
-                value={filters.district}
-                onChange={(e) => set({ district: e.target.value })}
-              />
-            </label>
-            <label className="chip-toggle">
-              <input
-                type="checkbox"
-                checked={filters.compatible}
-                onChange={(e) => set({ compatible: e.target.checked })}
-              />
-              Compatible groups
-            </label>
-          </div>
-          <Results filters={filters} />
-        </>
-      )}
-    </div>
+    <RequesterGate title="Find donors" from="/blood/donors">
+      <div className="stack">
+        <h1>Find donors</h1>
+        {filters && (
+          <>
+            <div className="chips">
+              <label>
+                <span className="sr-only">Blood group needed</span>
+                <select value={filters.blood_group} onChange={(e) => set({ blood_group: e.target.value })}>
+                  {GROUPS.map((group) => (
+                    <option key={group}>{group}</option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                <span className="sr-only">District</span>
+                <input
+                  placeholder="District, e.g. Dhaka"
+                  value={filters.district}
+                  onChange={(e) => set({ district: e.target.value })}
+                />
+              </label>
+              <label className="chip-toggle">
+                <input
+                  type="checkbox"
+                  checked={filters.compatible}
+                  onChange={(e) => set({ compatible: e.target.checked })}
+                />
+                Compatible groups
+              </label>
+            </div>
+            <Results filters={filters} />
+          </>
+        )}
+      </div>
+    </RequesterGate>
   )
 }

@@ -24,7 +24,7 @@ NOT_NULL = ("full_name", "is_donor_available", "show_phone", "location_consent")
 
 class ProfileUpdate(BaseModel):
     full_name: str | None = Field(None, min_length=2, max_length=100)
-    phone: str | None = Field(None, pattern=r"^\+?880?1[3-9][0-9]{8}$")
+    phone: str | None = Field(None, pattern=r"^(\+?88)?01[3-9][0-9]{8}$")
     bio: str | None = Field(None, max_length=500)
     district: str | None = None
     blood_group: BloodGroup | None = None

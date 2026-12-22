@@ -1705,7 +1705,7 @@ components:
         Setting location_consent to true with approx_lat and approx_lng starts a 48-hour expiry.
       properties:
         full_name: { type: string, minLength: 2, maxLength: 100 }
-        phone: { type: [string, 'null'], pattern: '^\+?880?1[3-9][0-9]{8}$' }
+        phone: { type: [string, 'null'], pattern: '^(\+?88)?01[3-9][0-9]{8}$' }
         bio: { type: [string, 'null'], maxLength: 500 }
         avatar_media_id: { type: [integer, 'null'] }
         district: { type: [string, 'null'] }
@@ -1934,7 +1934,7 @@ components:
         address_text: { type: string, maxLength: 255 }
         district: { type: string }
         needed_by: { type: string, format: date-time }
-        contact_phone: { type: string, pattern: '^\+?880?1[3-9][0-9]{8}$' }
+        contact_phone: { type: string, pattern: '^(\+?88)?01[3-9][0-9]{8}$' }
     BloodRequestUpdate:
       type: object
       properties:
@@ -1943,7 +1943,7 @@ components:
         hospital_name: { type: string, maxLength: 150 }
         address_text: { type: string, maxLength: 255 }
         needed_by: { type: string, format: date-time }
-        contact_phone: { type: string, pattern: '^\+?880?1[3-9][0-9]{8}$' }
+        contact_phone: { type: string, pattern: '^(\+?88)?01[3-9][0-9]{8}$' }
     BloodRequest:
       type: object
       required: [id, requester, blood_group, units_needed, urgency, hospital_name, district, needed_by, status, response_count, created_at]

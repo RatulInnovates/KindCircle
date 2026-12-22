@@ -30,6 +30,9 @@ services:
     depends_on:
       mysql:
         condition: service_healthy
+    volumes:
+      - uploads:/srv/uploads
 
 volumes:
   mysql-data:
+  uploads:

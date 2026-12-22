@@ -275,6 +275,30 @@ paths:
         '413': { $ref: '#/components/responses/TooLarge' }
         '415': { $ref: '#/components/responses/UnsupportedType' }
 
+  /api/v1/media/files/{key}:
+    get:
+      tags: [media]
+      summary: Download an uploaded image or video
+      description: |
+        The `url` of a Media object points here. Public, so feed images load without a token.
+        Documents (PDF evidence) are never served from this route and return 404.
+      operationId: getMediaFile
+      security: []
+      x-roles: [guest]
+      parameters:
+        - name: key
+          in: path
+          required: true
+          schema: { type: string }
+          description: The `storage_key` file name, for example `3f2a....png`
+      responses:
+        '200':
+          description: 'The file, sent with the nosniff header'
+          content:
+            image/*: { schema: { type: string, format: binary } }
+            video/mp4: { schema: { type: string, format: binary } }
+        '404': { $ref: '#/components/responses/NotFound' }
+
   # ---------------------------------------------------------------- social
   /api/v1/posts:
     get:
